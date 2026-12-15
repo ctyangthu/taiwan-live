@@ -6,7 +6,7 @@ dist/index.html     ground transport and airport access: 高鐵, 臺鐵, 機場�
 dist/air.html       the flight map of air-live, with links back to the ground page
 dist/artifact.html  index.html's body only, for hosts that add their own document skeleton
 """
-import collections, json, pathlib
+import collections, datetime, json, pathlib
 import air_schedule
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -64,6 +64,15 @@ for s in hsr["special"]:
     for d in {d for t in s["trains"] for d in (t["dates"] or [s["from"]])}:
         nos = [t["no"] for t in s["trains"] if t["dates"] is None or d in t["dates"]]
         assert len(nos) == len(set(nos)), f"duplicate 高鐵 train numbers on {d}"
+# extra trains on top of the weekly timetable, each on its own dates (2026 年底週末增班); the file is
+# made from thsr-live's data by transit-watch/tools/thsr_added_export.py, notes and replacements included
+hsr["added"] = [load(p) for p in sorted(DATA.glob("thsr-added-*.json"))]
+for a in hsr["added"]:
+    for d in sorted({d for t in a["trains"] for d in t["dates"]}):
+        assert not any(s["from"] <= d <= s["to"] for s in hsr["special"]), f'{a["name"]}: {d} falls in a 疏運 period'
+        wd = datetime.date.fromisoformat(d).weekday()
+        nos = [t["no"] for t in a["trains"] if d in t["dates"]] + [t["no"] for t in hsr["regular"]["trains"] if t["days"][wd]]
+        assert len(nos) == len(set(nos)), f"duplicate 高鐵 train numbers on {d}"
 tra = load(DATA / "tra-trains.json")
 metro = load(DATA / "metro.json")
 keep = ("no", "o", "d", "dep", "arr", "plus", "ac", "air", "days", "kind", "op", "from", "to", "skip", "only")
@@ -104,6 +113,6 @@ dist.mkdir(exist_ok=True)
 (dist / "artifact.html").write_text(body, encoding="utf-8")
 (dist / "air.html").write_text(page(air_body, "長榮、華航、星宇三家航空的國際線航班動態：依 2026/27 冬季班表在世界地圖上推算各航班位置。台灣交通動態系統的航班地圖。非官方展示。"), encoding="utf-8")
 kb = lambda t: f"{len(t.encode('utf-8')) / 1024:.0f} KB"
-print(f"dist/index.html {kb(body)} · 高鐵 {len(hsr['regular']['trains'])} · 臺鐵 {len(tra['trains'])} schedules {tra['dates'][0]}–{tra['dates'][1]} · "
+print(f"dist/index.html {kb(body)} · 高鐵 {len(hsr['regular']['trains'])} + 增班 {sum(len(a['trains']) for a in hsr['added'])} · 臺鐵 {len(tra['trains'])} schedules {tra['dates'][0]}–{tra['dates'][1]} · "
       f"捷運 {len(metro['trips'])} runs · 出發航班 {len(out)} lines", dict(collections.Counter(s['o'] for s in out)))
 print(f"dist/air.html {kb(air_body)} · {len(segs)} lines")

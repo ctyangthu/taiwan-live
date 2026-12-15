@@ -725,7 +725,7 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax
       </section>
 
       <p class="foot">
-        資料來源：航班為<a href="air.html">航班世界地圖</a>所用的長榮、華航、星宇 2026/27 冬季班表（各航空公司官網時刻表與機場公告）；台灣高鐵〈2026/2/2 起適用時刻表〉、〈2026 選舉疏運時刻表〉（<a href="https://www.thsrc.com.tw/ArticleContent/a3b630bb-1066-4352-a1ef-58c7b4e8ef7c" target="_blank" rel="noopener">thsrc.com.tw</a>）與〈11/27 紅眼班次〉公告（<a href="https://www.thsrc.com.tw/ArticleContent/25425adb-288e-4a11-95ea-71e45184c4be" target="_blank" rel="noopener">thsrc.com.tw</a>）；臺鐵公司開放資料〈鐵路時刻表 JSON〉（<a href="https://ods.railway.gov.tw/tra-ods-web/ods/download/dataResource/railway_schedule/JSON/list" target="_blank" rel="noopener">ods.railway.gov.tw</a>）；桃園機場捷運與高雄捷運為交通部 <a href="https://tdx.transportdata.tw/" target="_blank" rel="noopener">TDX 運輸資料流通服務</a>的各站時刻表，本系統據以重建逐班列車，並於 2026/11/21 與桃園捷運、高雄捷運官網時刻表逐站核對，班次完全相同。列車與航班皆依表定時刻推算，不含誤點、取消等即時資訊；轉乘的步行與等車時間、往松山機場的台北捷運與往臺中機場的公車均為估計值，未納入國定假日班表。「提早 2 小時到機場」是一般建議，旺季或需托運、退稅時請再提早。本系統為非官方展示，實際行車與航班以各公司公告為準。
+        資料來源：航班為<a href="air.html">航班世界地圖</a>所用的長榮、華航、星宇 2026/27 冬季班表（各航空公司官網時刻表與機場公告）；台灣高鐵〈2026/2/2 起適用時刻表〉、各期疏運時刻表（<a href="https://www.thsrc.com.tw/ArticleContent/a3b630bb-1066-4352-a1ef-58c7b4e8ef7c" target="_blank" rel="noopener">thsrc.com.tw</a>）、〈11/27 紅眼班次〉公告（<a href="https://www.thsrc.com.tw/ArticleContent/25425adb-288e-4a11-95ea-71e45184c4be" target="_blank" rel="noopener">thsrc.com.tw</a>）與〈11/6–12/20 週末短期增班〉附表（<a href="https://www.thsrc.com.tw/ArticleContent/eede9f9f-f46a-4235-8120-02676587ed79" target="_blank" rel="noopener">thsrc.com.tw</a>）；臺鐵公司開放資料〈鐵路時刻表 JSON〉（<a href="https://ods.railway.gov.tw/tra-ods-web/ods/download/dataResource/railway_schedule/JSON/list" target="_blank" rel="noopener">ods.railway.gov.tw</a>）；桃園機場捷運與高雄捷運為交通部 <a href="https://tdx.transportdata.tw/" target="_blank" rel="noopener">TDX 運輸資料流通服務</a>的各站時刻表，本系統據以重建逐班列車，並於 2026/11/21 與桃園捷運、高雄捷運官網時刻表逐站核對，班次完全相同。列車與航班皆依表定時刻推算，不含誤點、取消等即時資訊；轉乘的步行與等車時間、往松山機場的台北捷運與往臺中機場的公車均為估計值，未納入國定假日班表。「提早 2 小時到機場」是一般建議，旺季或需托運、退稅時請再提早。本系統為非官方展示，實際行車與航班以各公司公告為準。
       </p>
     </aside>
   </main>
@@ -974,6 +974,14 @@ const H_SP = HD.special.map((s,k)=>{
   for (let t=Date.parse(s.from+'T00:00Z'); t<=Date.parse(s.to+'T00:00Z'); t+=864e5) tt.dates.push(new Date(t).toISOString().slice(0,10));
   tt.trains=s.trains.map(r=>buildH(r,tt)); return tt;
 });
+// extra trains on top of the weekly timetable, each on its own dates (e.g. 2026 年底週末增班);
+// a number can appear twice on different dates (1575 per the annex vs. per THSR's search), so keys get a suffix
+const H_ADD = (HD.added||[]).map((s,k)=>{
+  const tt={id:'a'+k, name:s.name, from:s.from, to:s.to, regular:false, added:true, links:s.links||[], dates:[...new Set(s.trains.flatMap(t=>t.dates))].sort()};
+  const n=new Map();
+  tt.trains=s.trains.map(r=>{ const c=(n.get(r.no)||0)+1; n.set(r.no,c); const tr=buildH(r,tt); if (c>1) tr.key+='.'+c; return tr; });
+  return tt;
+});
 const typeLabel = tr => tr.nStops===12 ? '每站停靠' : `停靠 ${tr.nStops} 站`;
 
 /* ════════ 捷運: 桃園機場捷運 and 高雄捷運, one run per train rebuilt from the station timetables ════════ */
@@ -1002,7 +1010,7 @@ function pointAtM(tr,s){
 }
 const mDays = tr => tr.days===127 ? '每日行駛' : '週'+WK.filter((_,d)=>tr.days>>d&1).join('')+' 行駛';
 
-const BYKEY = new Map([...H_REG.trains, ...H_SP.flatMap(s=>s.trains), ...TRAINS_T, ...TRAINS_M].map(t=>[t.key,t]));
+const BYKEY = new Map([...H_REG.trains, ...H_SP.flatMap(s=>s.trains), ...H_ADD.flatMap(s=>s.trains), ...TRAINS_T, ...TRAINS_M].map(t=>[t.key,t]));
 
 /* ════════ dates: 臺鐵 publishes ~60 daily files; 高鐵 runs by weekday or special period ════════ */
 const ds=D.dates[0], D0=Date.UTC(+ds.slice(0,4), +ds.slice(4,6)-1, +ds.slice(6,8));
@@ -1019,7 +1027,8 @@ const hCache=new Map();
 function hsrDay(i){
   let r=hCache.get(i); if (r) return r;
   const iso=ISO(i), sp=H_SP.find(s=>iso>=s.from && iso<=s.to);
-  r = sp ? {tt:sp, iso, list:sp.trains.filter(t=>!t.dates||t.dates.includes(iso))} : {tt:H_REG, iso, wd:wkOf(i), list:H_REG.byWd[wkOf(i)]};
+  const added = sp ? [] : H_ADD.flatMap(a=>a.trains.filter(t=>t.dates.includes(iso)));
+  r = sp ? {tt:sp, iso, list:sp.trains.filter(t=>!t.dates||t.dates.includes(iso)), added} : {tt:H_REG, iso, wd:wkOf(i), list:H_REG.byWd[wkOf(i)].concat(added), added};
   r.set=new Set(r.list); hCache.set(i,r); return r;
 }
 const traDay = i => DAYTR[proxy(i)];
@@ -1029,7 +1038,8 @@ function dayTrains(i){ let l=dCache.get(i); if (!l){ l=[...hsrDay(i).list, ...tr
 const runsOn = (tr,i) => tr.sys==='H' ? hsrDay(i).set.has(tr) : tr.sys==='M' ? !!(tr.days>>wkOf(i)&1) : tr.days[proxy(i)]==='1';
 // the trains of a date whose group is switched on in the legend
 const shown = i => dayTrains(i).filter(tr=>state.show.has(tr.g));
-const hsrTTLabel = i => { const h=hsrDay(i); return h.tt.regular ? `週${WK[h.wd]}班表` : `${h.tt.name}班表`; };
+const addedLabel = h => h.added.length ? `＋增班 ${h.added.length} 班` : '';
+const hsrTTLabel = i => { const h=hsrDay(i); return h.tt.regular ? `週${WK[h.wd]}班表${addedLabel(h)}` : `${h.tt.name}班表`; };
 
 /* ── train helpers shared by the three systems ─────────────────────────────── */
 const stName = (tr,i) => tr.sys==='H' ? HS[i].zh : tr.sys==='M' ? MS[i].zh : ST[i].zh;
@@ -1406,13 +1416,13 @@ function renderWeek(){
   $('weekChart').innerHTML=`<text class="rl h" x="0" y="${ybH-2}">高鐵</text><text class="rl t" x="0" y="${ybT-2}">臺鐵</text>`+days.map((d,k)=>{
     const cx=x0+gw*k+gw/2, dd=dateOf(d), sp=!hsrDay(d).tt.regular, px=proxy(d)!==d, today=d===state.todayDi;
     const hH=nH[k]/topH*hMax, hT=nT[k]/topT*hMax;
-    return `<g class="wk${d===i?' cur':''}" data-wdi="${d}" role="button" tabindex="0" aria-pressed="${d===i}" aria-label="${dateLabel(d)}：高鐵 ${nH[k]} 班${sp?'（疏運班表）':''}、臺鐵 ${nT[k]} 班">
+    return `<g class="wk${d===i?' cur':''}" data-wdi="${d}" role="button" tabindex="0" aria-pressed="${d===i}" aria-label="${dateLabel(d)}：高鐵 ${nH[k]} 班${sp?'（疏運班表）':hsrDay(d).added.length?`（含增班 ${hsrDay(d).added.length} 班）`:''}、臺鐵 ${nT[k]} 班">
       <rect class="bg" x="${cx-gw/2+1.5}" y="2" width="${gw-3}" height="152" rx="6"/>
       <rect class="bh" x="${cx-bw/2}" y="${ybH-hH}" width="${bw}" height="${hH}" rx="2"/><text x="${cx}" y="${ybH-hH-3}" text-anchor="middle">${nH[k]}</text>
       <rect class="bt${px?' px':''}" x="${cx-bw/2}" y="${ybT-hT}" width="${bw}" height="${hT}" rx="2"/><text x="${cx}" y="${ybT-hT-3}" text-anchor="middle">${nT[k]}</text>
       <text class="lb" x="${cx}" y="${yL}" text-anchor="middle">${WK[k]}</text>
       <text x="${cx}" y="${yL+13}" text-anchor="middle">${dd.mo}/${dd.d}</text>
-      ${sp?`<text class="spd" x="${cx}" y="${yL+24}" text-anchor="middle" style="font-size:9px">疏運</text>`:today?`<text class="td" x="${cx}" y="${yL+24}" text-anchor="middle">今天</text>`:''}
+      ${sp?`<text class="spd" x="${cx}" y="${yL+24}" text-anchor="middle" style="font-size:9px">疏運</text>`:hsrDay(d).added.length?`<text class="spd" x="${cx}" y="${yL+24}" text-anchor="middle" style="font-size:9px">增班</text>`:today?`<text class="td" x="${cx}" y="${yL+24}" text-anchor="middle">今天</text>`:''}
     </g>`; }).join('')+`<line class="grid" x1="${x0}" x2="328" y1="${ybH}" y2="${ybH}"/><line class="grid" x1="${x0}" x2="328" y1="${ybT}" y2="${ybT}"/>`;
   $('weekChart').querySelectorAll('.wk').forEach(g=>{ g.onclick=()=>setDate(+g.dataset.wdi); g.onkeydown=e=>{ if (e.key==='Enter'||e.key===' '){ e.preventDefault(); setDate(+g.dataset.wdi); } }; });
   return {days,nH,nT};
@@ -1458,7 +1468,7 @@ function renderSummary(){
   $('sumTitle').textContent=today?'本日運行概況':`${md(i)} 運行概況`;
   $('sumDate').textContent=dateLabel(i);
   const nS=h.list.filter(t=>t.dir==='S').length;
-  $('hTotal').textContent=h.list.length; $('hTT').textContent=h.tt.regular?`週${WK[h.wd]}班表`:h.tt.name;
+  $('hTotal').textContent=h.list.length; $('hTT').textContent=h.tt.regular?`週${WK[h.wd]}班表${addedLabel(h)}`:h.tt.name;
   $('hSub').textContent=`南下 ${nS} · 北上 ${h.list.length-nS}`;
   $('tTotal').textContent=tAll.length; $('tTT').textContent=proxy(i)!==i?`套用 ${md(proxy(i))} 班表`:'當日公告班表';
   // the classes passengers ask for: car classes 110x 自強, 111x 莒光, 1132 區間快, other 113x 區間
@@ -1477,13 +1487,16 @@ function renderSummary(){
   const notes=[];
   if (h.tt.regular){
     const counts=WK.map((w,d)=>H_REG.byWd[d].length), mx=Math.max(...counts), mn=Math.min(...counts);
-    notes.push(`<span class="hh">高鐵</span>依星期套用〈${esc(H_REG.name)}〉：每日固定 <b>${H_REG.dailyN}</b> 班，其餘車次只在指定星期行駛，週${WK.filter((_,d)=>counts[d]===mx).join('、')}最多（${mx} 班）、週${WK.filter((_,d)=>counts[d]===mn).join('、')}最少（${mn} 班）。`);
+    notes.push(`<span class="hh">高鐵</span>依星期套用〈${esc(H_REG.name)}〉：每日固定 <b>${H_REG.dailyN}</b> 班，其餘車次只在指定星期行駛，週${WK.filter((_,d)=>counts[d]===mx).join('、')}最多（${mx} 班）、週${WK.filter((_,d)=>counts[d]===mn).join('、')}最少（${mn} 班）。`
+      +(h.added.length?`本日另加開 <b>${h.added.length}</b> 班〈${esc(h.added[0].tt.name)}〉車次（南下 ${h.added.filter(t=>t.dir==='S').length}、北上 ${h.added.filter(t=>t.dir==='N').length}），共 <b>${h.list.length}</b> 班（${h.added[0].tt.links.map(l=>`<a href="${l.url}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('、')}）。`:''));
   } else {
     const wd=wkOf(i), tg=h.list.filter(t=>t.tag);
     notes.push(`<span class="hh">高鐵</span> ${mdIso(h.tt.from)}–${mdIso(h.tt.to)} 改用〈${esc(h.tt.name)}時刻表〉，本日 <b>${h.list.length}</b> 班（平常週${WK[wd]} ${H_REG.byWd[wd].length} 班）。`
       +(tg.length?`其中 <b>${tg.length}</b> 班為深夜${tg[0].tag}班次（南下 ${tg.filter(t=>t.dir==='S').length}、北上 ${tg.filter(t=>t.dir==='N').length}），最晚 ${fmt(Math.max(...tg.map(t=>t.last)))} 抵達；時間軸可拉到翌日 ${fmt(MAXMIN)}。`:''));
   }
   const spIn=H_SP.filter(s=>s.dates.some(x=>days.some(d=>ISO(d)===x)) && s!==h.tt);
+  const addIn=days.filter(d=>d!==i && hsrDay(d).added.length);
+  if (addIn.length) notes.push(`本週 ${addIn.map(d=>md(d)).join('、')} 高鐵另有週末增班（圖中「增班」）。`);
   if (spIn.length) notes.push(`本週 ${spIn.map(s=>`${mdIso(s.from)}–${mdIso(s.to)}`).join('、')} 高鐵改用疏運班表（圖中「疏運」）。`);
   const tMax=Math.max(...nT), tMin=Math.min(...nT);
   notes.push(`<b>臺鐵</b>全車種依每日公告時刻表（${md(0)}–${md(NDAYS-1)}），本週以週${WK[nT.indexOf(tMax)]}最多（${tMax} 班）、週${WK[nT.indexOf(tMin)]}最少（${tMin} 班）。`);
@@ -1849,18 +1862,18 @@ $('ttQ').oninput=e=>{ state.ttQ=e.target.value.trim(); renderTimetable(); };
 function hDays(tr,mini){
   const h=hsrDay(state.di);
   if (tr.tt.regular) return `<span class="dd${mini?' mini':''}" title="${tr.daily?'每日行駛':'週'+tr.days.map((v,k)=>v?WK[k]:'').join('')+' 行駛'}">${tr.days.map((v,k)=>`<i class="${v?'on':''}${tr.tt===h.tt&&k===h.wd?' cur':''}">${WK[k]}</i>`).join('')}</span>`;
-  return `<span class="dd${mini?' mini':''}" title="${tr.dates?tr.dates.map(mdIso).join('、')+' 行駛':'疏運期間每日行駛'}">${tr.tt.dates.map(x=>`<i class="${!tr.dates||tr.dates.includes(x)?'on':''}${x===h.iso?' cur':''}">${+x.slice(8)}</i>`).join('')}</span>`;
+  return `<span class="dd${mini?' mini':''}" title="${tr.dates?tr.dates.map(mdIso).join('、')+' 行駛':'疏運期間每日行駛'}">${(tr.tt.added?tr.dates:tr.tt.dates).map(x=>`<i class="${!tr.dates||tr.dates.includes(x)?'on':''}${x===h.iso?' cur':''}">${+x.slice(8)}</i>`).join('')}</span>`;
 }
 function renderTimetable(){
   const t=$('tt'), q=state.ttQ;
   if (state.ttSys==='H'){
     const h=hsrDay(state.di), dir=state.ttDirH, order=dir==='S'?[...Array(12).keys()]:[...Array(12).keys()].reverse();
-    const rows=h.tt.trains.filter(tr=>tr.dir===dir && (!state.ttOnly||h.set.has(tr)) && (!q||tr.no.includes(q))).sort((a,b)=>a.first-b.first);
+    const rows=h.tt.trains.concat(h.added).filter(tr=>tr.dir===dir && (!state.ttOnly||h.set.has(tr)) && (!q||tr.no.includes(q))).sort((a,b)=>a.first-b.first);
     const passSet=tr=>new Set(tr.route.filter(r=>r.pass).map(r=>r.st));
     t.className='tt mx';
     t.innerHTML=`<thead><tr><th>車次</th><th>行駛日</th>${order.map(i=>`<th>${HS[i].zh}</th>`).join('')}</tr></thead><tbody>`+
       rows.map(tr=>{ const ps=passSet(tr); return `<tr data-row="${tr.key}" data-pick="${tr.key}"><td>${tr.no}${tr.tag?`<span class="tg">${tr.tag}</span>`:''}</td><td>${hDays(tr,true)}</td>${order.map(i=>{ const s=tr.stopAt.get(i); return `<td>${s?fmt(s.tD):ps.has(i)?'<span class="ps" title="不停靠">↓</span>':''}</td>`; }).join('')}</tr>`; }).join('')+'</tbody>';
-    $('ttCount').textContent=`高鐵${h.tt.regular?'〈'+h.tt.name+'〉':'〈'+h.tt.name+'時刻表〉'} ${DIRNAME[dir]} ${rows.length} 班${state.ttOnly?`（${md(state.di)} 行駛）`:'（全部車次，淡色為本日不行駛）'} · 「↓」為不停靠`;
+    $('ttCount').textContent=`高鐵${h.tt.regular?'〈'+h.tt.name+'〉':'〈'+h.tt.name+'時刻表〉'} ${DIRNAME[dir]} ${rows.length} 班${state.ttOnly?`（${md(state.di)} 行駛${h.added.length?`，含增班 ${h.added.length} 班`:''}）`:`（全部車次${h.added.length?`與本日增班 ${h.added.length} 班`:''}，淡色為本日不行駛）`} · 「↓」為不停靠`;
   } else if (state.ttSys==='M'){
     const L=ML[state.ttLineM], rows=shown(state.di).filter(tr=>tr.line===L&&tr.dir===state.ttDirM).sort((a,b)=>a.first-b.first);
     t.className='tt';
