@@ -292,6 +292,13 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax
 .stops li:first-child .pin::before{top:50%} .stops li:last-child .pin::before{bottom:50%}
 .stops .pin i{position:relative;width:10px;height:10px;border-radius:50%;background:var(--surface);border:2px solid var(--muted)}
 .stops li.pass{min-height:20px;font-size:12px;color:var(--muted)}
+.stops.h2 li{grid-template-columns:44px 44px 18px minmax(0,1fr) auto;gap:6px}
+.stops.h2 .t{font-size:15px}
+.stops.h2 .ta{color:var(--muted);font-weight:500}
+.stops li.sh{min-height:20px;font-size:11.5px;color:var(--muted);border-bottom:1px solid var(--rule);margin-bottom:2px}
+.stops li.sh span:nth-child(-n+2),.stops li.sh span:last-child{text-align:right}
+.stops li.sh+li .pin::before{top:50%}
+.stops-note{margin:6px 0 0;font-size:11.5px;color:var(--muted)}
 .stops li.pass .t{font-size:12px;font-weight:500;color:var(--muted)}
 .stops li.pass .pin i{width:5px;height:5px;border:0;background:var(--rule)}
 .stops li.done{color:var(--muted)}
@@ -354,6 +361,9 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax
 .brow{display:grid;grid-template-columns:48px 46px minmax(0,1fr) auto;gap:8px;align-items:center;padding:4px 0;border-top:1px solid var(--board-rule);font-size:13.5px;cursor:pointer}
 .brow .bt{font:600 19px var(--font-display);color:var(--board-amber);font-variant-numeric:tabular-nums}
 .brow .bn{font:600 17px var(--font-display);font-variant-numeric:tabular-nums}
+.board.h .brow{grid-template-columns:44px 48px 44px minmax(0,1fr) auto;gap:7px}
+.brow .ba{font:500 15px var(--font-display);color:var(--board-ink);opacity:.75;font-variant-numeric:tabular-nums;white-space:nowrap}
+.brow.ends .bt{font:500 13px var(--font-body);color:var(--board-dim)}
 .brow .bd{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brow .bd small{color:var(--board-dim);margin-left:6px;font-size:11.5px}
 .brow .bs{font-size:12px;color:var(--board-green);text-align:right;white-space:nowrap}
@@ -416,6 +426,10 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax
 .tt.mx th:first-child,.tt.mx td:first-child{position:sticky;left:0;background:var(--surface);z-index:2;text-align:left;font-weight:700}
 .tt.mx th:first-child{z-index:3;background:var(--surface-2)}
 .tt.mx td .ps{color:var(--muted);font-family:var(--font-body);font-size:11px}
+.tt.mx td .ca{display:block;min-height:13px;font-size:11.5px;line-height:1.15;color:var(--muted)}
+.tt.mx td .ca.est{font-style:italic}
+.tt.mx td .cd{display:block;line-height:1.25}
+.tt.mx td .cd.end{font:500 11px/1.25 var(--font-body);color:var(--muted)}
 .tt tr{cursor:pointer}
 .tt tr:hover td{background:var(--surface-2)}
 .tt tr.run td{background:var(--accent-soft)}
@@ -725,7 +739,7 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax
       </section>
 
       <p class="foot">
-        資料來源：航班為<a href="air.html">航班世界地圖</a>所用的長榮、華航、星宇 2026/27 冬季班表（各航空公司官網時刻表與機場公告）；台灣高鐵〈2026/2/2 起適用時刻表〉、各期疏運時刻表（<a href="https://www.thsrc.com.tw/ArticleContent/a3b630bb-1066-4352-a1ef-58c7b4e8ef7c" target="_blank" rel="noopener">thsrc.com.tw</a>）、〈11/27 紅眼班次〉公告（<a href="https://www.thsrc.com.tw/ArticleContent/25425adb-288e-4a11-95ea-71e45184c4be" target="_blank" rel="noopener">thsrc.com.tw</a>）與〈11/6–12/20 週末短期增班〉附表（<a href="https://www.thsrc.com.tw/ArticleContent/eede9f9f-f46a-4235-8120-02676587ed79" target="_blank" rel="noopener">thsrc.com.tw</a>）；臺鐵公司開放資料〈鐵路時刻表 JSON〉（<a href="https://ods.railway.gov.tw/tra-ods-web/ods/download/dataResource/railway_schedule/JSON/list" target="_blank" rel="noopener">ods.railway.gov.tw</a>）；桃園機場捷運與高雄捷運為交通部 <a href="https://tdx.transportdata.tw/" target="_blank" rel="noopener">TDX 運輸資料流通服務</a>的各站時刻表，本系統據以重建逐班列車，並於 2026/11/21 與桃園捷運、高雄捷運官網時刻表逐站核對，班次完全相同。列車與航班皆依表定時刻推算，不含誤點、取消等即時資訊；轉乘的步行與等車時間、往松山機場的台北捷運與往臺中機場的公車均為估計值，未納入國定假日班表。「提早 2 小時到機場」是一般建議，旺季或需托運、退稅時請再提早。本系統為非官方展示，實際行車與航班以各公司公告為準。
+        資料來源：航班為<a href="air.html">航班世界地圖</a>所用的長榮、華航、星宇 2026/27 冬季班表（各航空公司官網時刻表與機場公告）；台灣高鐵〈2026/2/2 起適用時刻表〉、各期疏運時刻表（<a href="https://www.thsrc.com.tw/ArticleContent/a3b630bb-1066-4352-a1ef-58c7b4e8ef7c" target="_blank" rel="noopener">thsrc.com.tw</a>）、〈11/27 紅眼班次〉公告（<a href="https://www.thsrc.com.tw/ArticleContent/25425adb-288e-4a11-95ea-71e45184c4be" target="_blank" rel="noopener">thsrc.com.tw</a>）與〈11/6–12/20 週末短期增班〉附表（<a href="https://www.thsrc.com.tw/ArticleContent/eede9f9f-f46a-4235-8120-02676587ed79" target="_blank" rel="noopener">thsrc.com.tw</a>），各站到站時刻依高鐵官網時刻查詢逐班核對；臺鐵公司開放資料〈鐵路時刻表 JSON〉（<a href="https://ods.railway.gov.tw/tra-ods-web/ods/download/dataResource/railway_schedule/JSON/list" target="_blank" rel="noopener">ods.railway.gov.tw</a>）；桃園機場捷運與高雄捷運為交通部 <a href="https://tdx.transportdata.tw/" target="_blank" rel="noopener">TDX 運輸資料流通服務</a>的各站時刻表，本系統據以重建逐班列車，並於 2026/11/21 與桃園捷運、高雄捷運官網時刻表逐站核對，班次完全相同。列車與航班皆依表定時刻推算，不含誤點、取消等即時資訊；轉乘的步行與等車時間、往松山機場的台北捷運與往臺中機場的公車均為估計值，未納入國定假日班表。「提早 2 小時到機場」是一般建議，旺季或需托運、退稅時請再提早。本系統為非官方展示，實際行車與航班以各公司公告為準。
       </p>
     </aside>
   </main>
@@ -954,16 +968,38 @@ function buildH(r,tt){
     const v=r.t[i]; if (v==null) continue;
     if (v==='─'){ route.push({st:i,pass:true}); continue; }
     let m=toMin(v)+off; if (prev>=0 && m<prev){ off+=1440; m+=1440; } prev=m;
-    const s={st:i,n:i,tA:m,tD:m,s:STS[i]}; stops.push(s); route.push(s);
+    const s={st:i,n:i,tA:m,tD:m,off,s:STS[i]}; stops.push(s); route.push(s);
   }
-  stops.forEach((s,j)=>{ s.j=j;
-    if (j===0){ s.arr=s.tD-H_PRE; s.dep=s.tD; }
-    else if (j===stops.length-1){ s.arr=s.tA; s.dep=s.tA+H_POST; }
-    else { s.arr=s.tD-H_DWELL; s.dep=s.tD; } });
+  stops.forEach((s,j)=>{ s.j=j; });
   const o=stops[0], z=stops[stops.length-1];
-  return {sys:'H', key:`H${tt.id}-${r.no}`, g:'hsr', local:false, no:r.no, dir:r.dir, tt, days:r.days||null, dates:r.dates||null, tag:r.tag||null, note:r.note||null,
+  const tr={sys:'H', key:`H${tt.id}-${r.no}`, g:'hsr', local:false, no:r.no, dir:r.dir, tt, days:r.days||null, dates:r.dates||null, tag:r.tag||null, note:r.note||null,
     daily:tt.regular ? r.days.every(Boolean) : !r.dates, stops, route, stopAt:new Map(stops.map(s=>[s.st,s])),
-    from:o.st, to:z.st, start:o.arr, end:z.dep, first:o.tD, last:z.tA, nStops:stops.length};
+    from:o.st, to:z.st, start:o.tD-H_PRE, end:z.tA+H_POST, first:o.tD, last:z.tA, nStops:stops.length,
+    arrBase:r.a||null, arrBy:r.ab||{}};   // official arrivals: usual days, and the weekdays/dates that differ
+  setArrH(tr,tr.arrBase); return tr;
+}
+// 到站 / 離站: tD is the timetable's departure (at the terminus, its arrival); tA the arrival from THSR's
+// timetable search (data/thsr-arrivals.json). Some differ by a minute or two between days, so one day's
+// list is set at a time (applyHArr). Where THSR no longer lists a day (past dates) a 1-minute stop is assumed.
+function setArrH(tr,a){
+  if (tr._a===a && tr._set) return; tr._a=a; tr._set=true;
+  const S=tr.stops, n=S.length;
+  S.forEach((s,j)=>{
+    const last=j===n-1, av=a&&a[s.st];
+    let am=null; if (av){ am=toMin(av)+s.off; if (am>s.tD) am-=1440; }   // may arrive before midnight and leave after
+    s.tA = j===0||last ? s.tD : (am ?? s.tD-H_DWELL);
+    s.arrEst = j>0 && !last && am==null;
+    if (j===0){ s.arr=s.tD-H_PRE; s.dep=s.tD; }
+    else if (last){ s.arr=s.tA; s.dep=s.tA+H_POST; }
+    else { s.arr=s.tA; s.dep=s.tD; }
+  });
+}
+const hArrFor = (tr,key) => tr.arrBy[key]||tr.arrBase;
+// the arrivals of the shown date: the day before first (its trains still running after midnight), then this day
+function applyHArr(){
+  const i=state.di;
+  for (const tr of hsrDay(i).tt.trains) setArrH(tr,tr.arrBase);
+  for (const k of [i-1,i]) for (const tr of hsrDay(k).list) setArrH(tr, hArrFor(tr, tr.tt.regular ? String(wkOf(k)) : ISO(k)));
 }
 const H_REG = {id:'r', name:HD.regular.name, from:HD.regular.from, regular:true};
 H_REG.trains = HD.regular.trains.map(r=>buildH(r,H_REG));
@@ -1081,7 +1117,7 @@ function nextStop(tr,st){
   if (st.mode==='wait') return [stName(tr,tr.from)+' 開', st.at.tD];
   if (st.mode==='dwell') return [stName(tr,st.at.st)+' 開', st.at.tD];
   if (st.mode==='arrived') return ['抵達', st.at.tA];
-  return ['下一站 '+stName(tr,st.to.st), st.to.tA];
+  return ['下一站 '+stName(tr,st.to.st)+(tr.sys==='H'?(st.to.arrEst?' 約':' ')+'到站':''), st.to.tA];
 }
 const progress=(tr,t)=>Math.max(0,Math.min(1,(t-tr.first)/(tr.last-tr.first)));
 
@@ -1564,24 +1600,28 @@ const xferHtml = node => (CONN.get(node)||[]).filter(c=>PLACE_OF.get(c.to)!==PLA
   .map(c=>`<button data-place="${PLACE_OF.get(c.to)}">${c.to[0]==='X'?'前往':'轉乘'} ${nodeName(c.to)}<small>約 ${c.min} 分 · ${c.how}</small></button>`).join('');
 function dirHint(i){ const L=ST[i].lines; return L.has(6)||L.has(7)||L.has(8) ? {cw:'南下',ccw:'北上'} : L.has(5) ? {cw:'西行',ccw:'東行'} : {cw:'北上',ccw:'南下'}; }
 function boardHtml(node){
-  const sys=node[0], i=+node.slice(1), {di,t}=clk();
+  const sys=node[0], i=+node.slice(1), {di,t}=clk(), H_=sys==='H';
   if (sys==='X') return flightBoard(i);
   const cands=[...shown(di).filter(tr=>tr.sys===sys).map(tr=>[tr,t]), ...shown(di-1).filter(tr=>tr.sys===sys).map(tr=>[tr,t+1440])];
-  const deps=dir=>cands.filter(([tr,tt])=>{ const s=tr.stopAt.get(i); return tr.dir===dir && s && s.j<tr.stops.length-1 && s.tD>=tt-0.5; })
-      .sort((a,b)=>(a[0].stopAt.get(i).tD-a[1])-(b[0].stopAt.get(i).tD-b[1])).slice(0,5);
-  const row=([tr,tt])=>{ const s=tr.stopAt.get(i), dt=s.tD-tt; let note, hot=false;
-    if (tt>=s.arr && tt<=s.dep){ note=tr.from===i?'待發':'停靠中'; hot=true; } else if (dt<=5){ note=`${Math.max(1,Math.ceil(dt))} 分後`; hot=true; } else if (dt<60) note=`${Math.ceil(dt)} 分後`; else note='依時刻';
-    return `<div class="brow" data-pick="${tr.key}"><span class="bt">${fmt(s.tD)}</span><span class="bn">${tr.no}</span><span class="bd">往 ${toName(tr)}<small>${sys==='H'?(tr.tag?tr.tag+'班次 · ':'')+typeLabel(tr):sys==='M'?`${tr.kind.name} · 停靠 ${tr.nStops} 站`:`${tr.kind.name} · ${viaTxt(tr)}`}</small></span><span class="bs${hot?' hot':''}">${note}</span></div>`; };
-  const dirs = sys==='H' ? [['S','南下 往左營'],['N','北上 往南港']].filter(([d])=>!(d==='S'&&i===11)&&!(d==='N'&&i===0))
+  // 高鐵 lists every train calling here (ending its run included) until it has left, by its time here;
+  // the others list departures
+  const bkey=(tr,s)=>s.j===tr.stops.length-1?s.tA:s.tD;
+  const deps=dir=>cands.filter(([tr,tt])=>{ const s=tr.stopAt.get(i); return tr.dir===dir && s && (H_ ? s.dep>=tt-0.5 : s.j<tr.stops.length-1 && s.tD>=tt-0.5); })
+      .sort((a,b)=>(bkey(a[0],a[0].stopAt.get(i))-a[1])-(bkey(b[0],b[0].stopAt.get(i))-b[1])).slice(0,5);
+  const row=([tr,tt])=>{ const s=tr.stopAt.get(i), orig=tr.from===i, ends=H_&&s.j===tr.stops.length-1;
+    const dt=(H_&&!orig?s.tA:s.tD)-tt, what=H_?(orig?'發車':'到站'):''; let note, hot=false;   // 高鐵 counts down to the arrival here
+    if (tt>=s.arr && tt<=s.dep){ note=ends?'已到站':orig?'待發':'停靠中'; hot=true; } else if (dt<=5){ note=`${Math.max(1,Math.ceil(dt))} 分後${what}`; hot=true; } else if (dt<60) note=`${Math.ceil(dt)} 分後${what}`; else note='依時刻';
+    return `<div class="brow${ends?' ends':''}" data-pick="${tr.key}">${H_?`<span class="ba">${orig?'始發':(s.arrEst?'≈':'')+fmt(s.tA)}</span>`:''}<span class="bt">${ends?'終點':fmt(s.tD)}</span><span class="bn">${tr.no}</span><span class="bd">${ends?`由 ${stName(tr,tr.from)}`:`往 ${toName(tr)}`}<small>${sys==='H'?(tr.tag?tr.tag+'班次 · ':'')+typeLabel(tr):sys==='M'?`${tr.kind.name} · 停靠 ${tr.nStops} 站`:`${tr.kind.name} · ${viaTxt(tr)}`}</small></span><span class="bs${hot?' hot':''}">${note}</span></div>`; };
+  const dirs = sys==='H' ? [['S',i===11?'南下 終點到站':'南下 往左營'],['N',i===0?'北上 終點到站':'北上 往南港']]
     : sys==='M' ? (L=>[['f','往 '+L.ends.f],['b','往 '+L.ends.b]].filter(([d])=>MS[i].k!==(d==='f'?L.stations.length-1:0)))(ML[MS[i].line])
     : (h=>[['cw',`順行 · ${h.cw}`],['ccw',`逆行 · ${h.ccw}`]])(dirHint(i));
   const blk=([dir,label])=>{ const l=deps(dir);
-    return `<div class="bdir"><h4><span>${label}</span><span>開車 · 車次 · 終點</span></h4>${l.length?l.map(row).join(''):`<div class="bnone">本日${sys==='M'?'此方向':DIRNAME[dir]}班次已無${sys==='T'?'或不停靠本站':''}</div>`}</div>`; };
+    return `<div class="bdir"><h4><span>${label}</span><span>${H_?'到站 · 離站 · 車次 · 往':'開車 · 車次 · 終點'}</span></h4>${l.length?l.map(row).join(''):`<div class="bnone">本日${sys==='M'?'此方向':DIRNAME[dir]}班次已無${sys==='T'?'或不停靠本站':''}</div>`}</div>`; };
   const xf=xferHtml(node);
   const S_=sys==='H'?HS[i]:sys==='M'?MS[i]:ST[i], name=S_.zh, en=S_.en, sysn=sys==='H'?'高鐵':sys==='M'?ML[MS[i].line].name:'臺鐵';
   return `<div class="board ${sys.toLowerCase()}"><div class="board-head"><div><span class="sysn">${sysn}</span><b>${esc(name)}</b><span class="en">${esc(en)}</span></div><time>${fmt(t)}</time></div>
     ${xf?`<div class="xfer">${xf}</div>`:''}${dirs.map(blk).join('')}
-    <div class="board-foot">${md(state.di)} ${sys==='H'?'高鐵 '+hsrTTLabel(state.di):sys==='M'?`${sysn} 週${WK[wkOf(state.di)]}班表`:'臺鐵'} · 依時刻表推算，非即時誤點資訊</div></div>`;
+    <div class="board-foot">${md(state.di)} ${sys==='H'?'高鐵 '+hsrTTLabel(state.di):sys==='M'?`${sysn} 週${WK[wkOf(state.di)]}班表`:'臺鐵'} · ${H_?'到站、離站依高鐵官網時刻，列車位置':''}依時刻表推算，非即時誤點資訊</div></div>`;
 }
 // an airport's board lists its next departures; a row opens the flight in 搭機接駁
 function flightBoard(x){
@@ -1872,8 +1912,11 @@ function renderTimetable(){
     const passSet=tr=>new Set(tr.route.filter(r=>r.pass).map(r=>r.st));
     t.className='tt mx';
     t.innerHTML=`<thead><tr><th>車次</th><th>行駛日</th>${order.map(i=>`<th>${HS[i].zh}</th>`).join('')}</tr></thead><tbody>`+
-      rows.map(tr=>{ const ps=passSet(tr); return `<tr data-row="${tr.key}" data-pick="${tr.key}"><td>${tr.no}${tr.tag?`<span class="tg">${tr.tag}</span>`:''}</td><td>${hDays(tr,true)}</td>${order.map(i=>{ const s=tr.stopAt.get(i); return `<td>${s?fmt(s.tD):ps.has(i)?'<span class="ps" title="不停靠">↓</span>':''}</td>`; }).join('')}</tr>`; }).join('')+'</tbody>';
-    $('ttCount').textContent=`高鐵${h.tt.regular?'〈'+h.tt.name+'〉':'〈'+h.tt.name+'時刻表〉'} ${DIRNAME[dir]} ${rows.length} 班${state.ttOnly?`（${md(state.di)} 行駛${h.added.length?`，含增班 ${h.added.length} 班`:''}）`:`（全部車次${h.added.length?`與本日增班 ${h.added.length} 班`:''}，淡色為本日不行駛）`} · 「↓」為不停靠`;
+      rows.map(tr=>{ const ps=passSet(tr); return `<tr data-row="${tr.key}" data-pick="${tr.key}"><td>${tr.no}${tr.tag?`<span class="tg">${tr.tag}</span>`:''}</td><td>${hDays(tr,true)}</td>${order.map(i=>{ const s=tr.stopAt.get(i);
+        if (!s) return `<td>${ps.has(i)?'<span class="ps" title="不停靠">↓</span>':''}</td>`;
+        const last=s.j===tr.stops.length-1;   // the origin has no arrival, the terminus no departure
+        return `<td><span class="ca${s.arrEst?' est':''}">${s.j===0?'':(s.arrEst?'≈':'')+fmt(s.tA)}</span><span class="cd${last?' end':''}">${last?'終點':fmt(s.tD)}</span></td>`; }).join('')}</tr>`; }).join('')+'</tbody>';
+    $('ttCount').textContent=`高鐵${h.tt.regular?'〈'+h.tt.name+'〉':'〈'+h.tt.name+'時刻表〉'} ${DIRNAME[dir]} ${rows.length} 班${state.ttOnly?`（${md(state.di)} 行駛${h.added.length?`，含增班 ${h.added.length} 班`:''}）`:`（全部車次${h.added.length?`與本日增班 ${h.added.length} 班`:''}，淡色為本日不行駛）`} · 每格上排小字為到站、下排為離站（始發站只有離站，終點只有到站）${rows.some(tr=>tr.stops.some(s=>s.arrEst))?'，「≈」為估計':''} · 「↓」為不停靠`;
   } else if (state.ttSys==='M'){
     const L=ML[state.ttLineM], rows=shown(state.di).filter(tr=>tr.line===L&&tr.dir===state.ttDirM).sort((a,b)=>a.first-b.first);
     t.className='tt';
@@ -1978,10 +2021,10 @@ function renderDetail(){
     // 高鐵 lists every station: stops by timetable order, non-stop stations by the train's position
     tr.route.forEach(r=>{
       if (r.pass){ const w=phase==='off'?'':phase==='before'?'todo':phase==='after'?'done':(tr.dir==='S'?STS[r.st]>pos.s:STS[r.st]<pos.s)?'todo':'done';
-        items.push(`<li class="pass ${w}"><span class="t">—</span><span class="pin"><i></i></span><span class="nm">${HS[r.st].zh}<em class="chip">不停靠</em></span><span class="stt">${w==='done'?'已通過':w?'未通過':''}</span></li>`); return; }
+        items.push(`<li class="pass ${w}"><span class="t ta"></span><span class="t td"></span><span class="pin"><i></i></span><span class="nm">${HS[r.st].zh}<em class="chip">不停靠</em></span><span class="stt">${w==='done'?'已通過':w?'未通過':''}</span></li>`); return; }
       const j=r.j, w=where(j), last=j===tr.stops.length-1;
       const chips=(j===0?'<em class="chip">始發</em>':'')+(last?'<em class="chip">終點</em>':'')+(w==='next'?'<em class="chip nx">下一站</em>':'')+(XFER_H.has(r.st)?'<em class="chip x">轉臺鐵</em>':'');
-      items.push(`<li class="${w==='here'?'now':w}"><span class="t">${fmt(r.tD)}</span><span class="pin"><i></i></span><span class="nm">${HS[r.st].zh}${chips}</span><span class="stt">${sttOf(w,last)}</span></li>`);
+      items.push(`<li class="${w==='here'?'now':w}"><span class="t ta"${r.arrEst?' title="高鐵官網已查不到這天的到站時間，依停站 1 分鐘估計"':''}>${j===0?'—':(r.arrEst?'≈':'')+fmt(r.tA)}</span><span class="t td">${last?'—':fmt(r.tD)}</span><span class="pin"><i></i></span><span class="nm">${HS[r.st].zh}${chips}</span><span class="stt">${sttOf(w,last)}</span></li>`);
     });
   } else if (isM){
     const chipOf=c=>c.to[0]==='H'?'<em class="chip xh">轉高鐵</em>':c.to[0]==='T'?'<em class="chip x">轉臺鐵</em>':c.to[0]==='X'?'<em class="chip nx">✈ 航廈</em>':`<em class="chip">轉${ML[MS[+c.to.slice(1)].line].name.slice(-2)}</em>`;
@@ -2015,7 +2058,8 @@ function renderDetail(){
     <div class="status">${status}</div>
     ${H_&&tr.note?`<p class="trnote">${tr.note}</p>`:''}
     ${days}
-    <ol class="stops">${items.join('')}</ol>
+    <ol class="stops${H_?' h2':''}">${H_?'<li class="sh" aria-hidden="true"><span>到站</span><span>離站</span><span></span><span>車站</span><span>狀態</span></li>':''}${items.join('')}</ol>
+    ${H_?`<p class="stops-note">到站、離站依高鐵官網時刻查詢${tr.stops.some(s=>s.arrEst)?'；「≈」為估計（高鐵官網已查不到這天的到站時間）':''}。始發站只有離站，終點站只有到站。</p>`:''}
     <p class="fleet">${fleet}</p>`;
   const key=html.replace(/<span id="dSpd">\d+<\/span>/,'');
   if (key!==detailKey){ detailKey=key; box.innerHTML=html;
@@ -2042,6 +2086,7 @@ function renderPanels(){
   if (state.tab==='run') renderRunning(); else if (state.tab==='board') renderBoard(); else if (state.tab==='od') updateOdStatus(); else if (state.tab==='fly') updateFlyStatus(); else updateTtStatus();
 }
 function onDayChange(){
+  applyHArr();
   // keep the selection on the same train number when the date's run uses a different schedule
   if (state.sel){ const tr=BYKEY.get(state.sel); if (!selContext(tr).runs){ const alt=dayTrains(state.di).find(tr.sys==='M' ? x=>x.line===tr.line&&x.dir===tr.dir&&x.kind===tr.kind&&x.first===tr.first&&x.nStops===tr.nStops : x=>x.sys===tr.sys&&x.no===tr.no); if (alt){ state.sel=alt.key; drawSelRoute(); } } }
   runKey=''; boardKey=''; detailKey=''; odKey=''; flyKey=''; flyPlanKey=''; renderSummary(); if (state.tab==='tt') renderTimetable(); if (state.tab==='od') renderOD(); if (state.tab==='fly') renderFly(); syncControls();

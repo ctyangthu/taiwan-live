@@ -73,6 +73,32 @@ for a in hsr["added"]:
         wd = datetime.date.fromisoformat(d).weekday()
         nos = [t["no"] for t in a["trains"] if d in t["dates"]] + [t["no"] for t in hsr["regular"]["trains"] if t["days"][wd]]
         assert len(nos) == len(set(nos)), f"duplicate 高鐵 train numbers on {d}"
+# official arrival times (高鐵官網時刻查詢), as thsr-live shows them: "a" (usual days) and "ab" (the
+# weekdays or dates whose arrivals differ) beside each train's "t"; the file is made from thsr-live's
+# data/arrivals.json by transit-watch/tools/thsr_arrivals_export.py
+arrivals = load(DATA / "thsr-arrivals.json")
+searched = set(arrivals["dates"])
+def period_days(s):
+    d0, d1 = datetime.date.fromisoformat(s["from"]), datetime.date.fromisoformat(s["to"])
+    return {(d0 + datetime.timedelta(k)).isoformat() for k in range((d1 - d0).days + 1)}
+def with_arr(trains, table, days=None):
+    n = 0
+    for t in trains:
+        x, run = table.get(t["no"]), t.get("dates") or days   # a period train without dates runs every day of it
+        if not x or (run is not None and not searched & set(run)):
+            continue   # never searched (e.g. a past date): the page estimates its arrivals
+        for a in [x["base"], *x.get("by", {}).values()]:
+            assert all(v is None or t["t"][i] not in (None, "─") for i, v in enumerate(a)), f"高鐵 {t['no']}: arrival at a station it does not stop at"
+        t["a"] = x["base"]
+        if "by" in x:
+            t["ab"] = x["by"]
+        n += 1
+    return n
+n_arr = with_arr(hsr["regular"]["trains"], arrivals["regular"])
+for s in hsr["special"]:
+    n_arr += with_arr(s["trains"], arrivals["special"].get(s["from"], {}), period_days(s))
+for a in hsr["added"]:
+    n_arr += with_arr(a["trains"], arrivals["added"].get(a["from"], {}))
 tra = load(DATA / "tra-trains.json")
 metro = load(DATA / "metro.json")
 keep = ("no", "o", "d", "dep", "arr", "plus", "ac", "air", "days", "kind", "op", "from", "to", "skip", "only")
@@ -113,6 +139,6 @@ dist.mkdir(exist_ok=True)
 (dist / "artifact.html").write_text(body, encoding="utf-8")
 (dist / "air.html").write_text(page(air_body, "長榮、華航、星宇三家航空的國際線航班動態：依 2026/27 冬季班表在世界地圖上推算各航班位置。台灣交通動態系統的航班地圖。非官方展示。"), encoding="utf-8")
 kb = lambda t: f"{len(t.encode('utf-8')) / 1024:.0f} KB"
-print(f"dist/index.html {kb(body)} · 高鐵 {len(hsr['regular']['trains'])} + 增班 {sum(len(a['trains']) for a in hsr['added'])} · 臺鐵 {len(tra['trains'])} schedules {tra['dates'][0]}–{tra['dates'][1]} · "
+print(f"dist/index.html {kb(body)} · 高鐵 {len(hsr['regular']['trains'])} + 增班 {sum(len(a['trains']) for a in hsr['added'])}（到站時刻 {n_arr} 班）· 臺鐵 {len(tra['trains'])} schedules {tra['dates'][0]}–{tra['dates'][1]} · "
       f"捷運 {len(metro['trips'])} runs · 出發航班 {len(out)} lines", dict(collections.Counter(s['o'] for s in out)))
 print(f"dist/air.html {kb(air_body)} · {len(segs)} lines")
