@@ -170,7 +170,7 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax
 .legend.min .lg-tog::after{content:"▾"}
 .legend .lg-sep{height:1px;background:var(--rule);margin:3px 6px}
 .legend.min .lg-sys,.legend.min .lg-foot,.legend.min .lg-sep,.legend.min .row small,.legend.min .lg-h .hint,.legend.min .lg-h .rc{display:none}
-.legend.min #lgH,.legend.min #lgKinds{display:contents}
+.legend.min #lgH,.legend.min #lgKinds,.legend.min .lg-grp,.legend.min .lg-rows{display:contents}
 .legend.min{grid-template-columns:repeat(2,auto);align-items:center;gap:1px 2px;width:max-content}
 .legend.min .lg-h{padding-bottom:0}
 .legend.min button.row{padding:2px 5px;gap:5px}
@@ -449,7 +449,7 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax
 @media (max-width:960px){
   html,body,.app{height:auto}
   main{grid-template-columns:minmax(0,1fr)}
-  .mapwrap{height:78vh;min-height:460px}
+  .mapwrap{height:auto}
   .rail{overflow:visible}
   .top{position:static}
   .clock{margin-left:0}
@@ -473,15 +473,23 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax
   .trn.sel .ring{opacity:1}
 }
 
-/* ── 捷運, airports and flights ─────────────────────────────── */
-:root{ --k-mx:#7A3DB8; --k-mc:#1787C2; --k-kr:#D2213C; --k-ko:#DB8500; --air:#0B5CAD; --air-soft:#DCE9F7;
-  --a-br:#00694B; --a-b7:#3E8E5A; --a-ci:#B4245C; --a-ae:#8A3550; --a-jx:#7A5C2E; --a-cs:#66726E; }
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --k-mx:#B58CF0; --k-mc:#5BB9EE; --k-kr:#F2637A; --k-ko:#F2A93A; --air:#6FB3F5; --air-soft:#16304C;
+/* ── 捷運 ─────────────────────────────── */
+:root{ --k-tbr:#A8701A; --k-tr:#D4122E; --k-tg:#00804F; --k-to:#E09200; --k-tbl:#0068B7; --k-ny:#BFA000; --k-nlb:#3E9BD6; --k-nv:#0E8F9C; --k-na:#5F7183; --k-kc:#2F9450;
+  --k-mx:#7A3DB8; --k-mc:#5B5FC7; --k-cg:#6BA513; --k-kr:#D81B6A; --k-ko:#DB8500; }
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --k-tbr:#D9A24E; --k-tr:#FF5A6E; --k-tg:#3CCB8E; --k-to:#FFC043; --k-tbl:#4FA3F0; --k-ny:#FFE04D; --k-nlb:#8CCBF5; --k-nv:#4FD0DC; --k-na:#A9B8C6; --k-kc:#6FD08C;
+  --k-mx:#B58CF0; --k-mc:#8E93F5; --k-cg:#A6D94C; --k-kr:#F56FA5; --k-ko:#F2A93A; } }
+:root[data-theme="dark"]{ --k-tbr:#D9A24E; --k-tr:#FF5A6E; --k-tg:#3CCB8E; --k-to:#FFC043; --k-tbl:#4FA3F0; --k-ny:#FFE04D; --k-nlb:#8CCBF5; --k-nv:#4FD0DC; --k-na:#A9B8C6; --k-kc:#6FD08C;
+  --k-mx:#B58CF0; --k-mc:#8E93F5; --k-cg:#A6D94C; --k-kr:#F56FA5; --k-ko:#F2A93A; }
+.k-tbr{--k:var(--k-tbr)} .k-tr{--k:var(--k-tr)} .k-tg{--k:var(--k-tg)} .k-to{--k:var(--k-to)} .k-tbl{--k:var(--k-tbl)} .k-ny{--k:var(--k-ny)} .k-nlb{--k:var(--k-nlb)} .k-nv{--k:var(--k-nv)} .k-na{--k:var(--k-na)} .k-kc{--k:var(--k-kc)}
+.k-mx{--k:var(--k-mx)} .k-mc{--k:var(--k-mc)} .k-cg{--k:var(--k-cg)} .k-kr{--k:var(--k-kr)} .k-ko{--k:var(--k-ko)}
+.tno.k-to,.tno.k-ny,.tno.k-nlb,.tno.k-cg,.tno.k-ko{color:#141A18}  /* white on yellow, orange or light green is too faint */
+
+/* ── airports and flights ─────────────────────────────── */
+:root{ --air:#0B5CAD; --air-soft:#DCE9F7; --a-br:#00694B; --a-b7:#3E8E5A; --a-ci:#B4245C; --a-ae:#8A3550; --a-jx:#7A5C2E; --a-cs:#66726E; }
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --air:#6FB3F5; --air-soft:#16304C;
   --a-br:#3FB58C; --a-b7:#6FC48C; --a-ci:#EE6FA3; --a-ae:#D98AA3; --a-jx:#CDA869; --a-cs:#92A09B; } }
-:root[data-theme="dark"]{ --k-mx:#B58CF0; --k-mc:#5BB9EE; --k-kr:#F2637A; --k-ko:#F2A93A; --air:#6FB3F5; --air-soft:#16304C;
+:root[data-theme="dark"]{ --air:#6FB3F5; --air-soft:#16304C;
   --a-br:#3FB58C; --a-b7:#6FC48C; --a-ci:#EE6FA3; --a-ae:#D98AA3; --a-jx:#CDA869; --a-cs:#92A09B; }
-.k-mx{--k:var(--k-mx)} .k-mc{--k:var(--k-mc)} .k-kr{--k:var(--k-kr)} .k-ko{--k:var(--k-ko)}
-.tno.k-ko{color:#141A18}
 .sitenav{display:flex;gap:2px;padding:3px;border:1px solid var(--rule);border-radius:10px;background:var(--surface-2);align-self:center}
 .sitenav a{padding:4px 11px;border-radius:7px;font-size:13px;font-weight:500;color:var(--muted);text-decoration:none;white-space:nowrap}
 .sitenav a:hover{color:var(--ink)}
@@ -489,7 +497,6 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax
 .mcase{fill:none;stroke:var(--track-casing);stroke-width:5.4;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .mline{fill:none;stroke:var(--k);stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 #map #mlines,#map #mstations{transition:opacity .2s}
-#map.no-metro #mlines,#map.no-metro #mstations{opacity:.28}
 .ms,.ap{cursor:pointer}
 .ms .hit,.ap .hit{fill:transparent}
 .ms .dot{fill:var(--surface);stroke:var(--k);stroke-width:1.7}
@@ -499,7 +506,7 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax
 .ms.key .zh{font-size:12px;font-weight:700}
 #map .ms,.ms .lab{display:none}
 #map.z2 .ms.key,#map.z3 .ms{display:inline}
-#map.z3 .ms.key .lab,#map.z4 .ms .lab{display:inline}
+#map.z3 .ms.key .lab,#map.z5 .ms .lab{display:inline}
 .ap .dot{fill:var(--air);stroke:var(--surface);stroke-width:1.6}
 .ap .pl{fill:var(--surface)}
 .ap.sel .dot{stroke:var(--ink);stroke-width:2.4}
@@ -509,8 +516,17 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax
 .trn.metro .mask{fill:var(--train-white);opacity:.9}
 #map:not(.z2) .trn.metro:not(.sel){display:none}
 .legend.min #lgM{display:contents}
-.systems .sys.m{--sc:var(--k-mc)} .systems .sys.a{--sc:var(--air)}
-.board.m{--sc:#B58CF0} .board.x{--sc:#6FB3F5}
+.systems .sys.m{--sc:var(--accent);grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr))}
+.msys{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 6px;margin-top:4px}
+.msys span{display:inline-flex;align-items:baseline;gap:5px;padding:2px 8px;border-radius:999px;background:var(--surface-2);font-size:11.5px;color:var(--muted);white-space:nowrap}
+.msys span b{color:var(--ink);font-weight:700}
+.msys span i{font:700 13.5px var(--font-display);font-style:normal;color:var(--ink);font-variant-numeric:tabular-nums}
+.ms.dup .lab{display:none !important}
+.legend.min{grid-template-columns:repeat(3,auto) !important}
+.legend{max-height:calc(100% - 24px);overflow:auto}
+.board.m{--sc:#B58CF0}
+.systems .sys.a{--sc:var(--air);grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr))}
+.board.x{--sc:#6FB3F5}
 .brow.fl{grid-template-columns:48px 62px minmax(0,1fr) auto}
 .fno{display:inline-flex;align-items:center;justify-content:center;min-width:58px;padding:1px 6px;border-radius:6px;font:700 14.5px/1.35 var(--font-display);letter-spacing:.03em;color:var(--tno-ink);background:var(--fa);white-space:nowrap}
 .a-br{--fa:var(--a-br)} .a-b7{--fa:var(--a-b7)} .a-ci{--fa:var(--a-ci)} .a-ae{--fa:var(--a-ae)} .a-jx{--fa:var(--a-jx)} .a-cs{--fa:var(--a-cs)}
@@ -546,6 +562,29 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax
 .flyplan .jlist{max-height:none}
 .flyplan .note{margin:0}
 @media (max-width:560px){ .sitenav a{padding:4px 8px;font-size:12.5px} .flyrow{grid-template-columns:44px 58px minmax(0,1fr)} .flyrow .fs{display:none} }
+/* the map and its controls sit in .mapbox. When the map is too narrow for the legend to stay clear of the island,
+   .mapwrap gets .lg-out and the legend moves below the map as rows of chips */
+.mapwrap{display:flex;flex-direction:column}
+.mapbox{position:relative;flex:1;min-height:0}
+@media (max-width:960px){ .mapbox{flex:none;height:78vh;min-height:460px} }
+.mapwrap.lg-out{background:none;border:0;border-radius:0;overflow:visible;gap:10px}
+.lg-out .mapbox{background:var(--sea);border:1px solid var(--rule);border-radius:14px;overflow:hidden}
+.lg-out .legend{position:static;flex:none;display:block;width:auto;max-width:none;max-height:none;overflow:visible;padding:9px 10px 10px;border-radius:14px;background:var(--surface);backdrop-filter:none;-webkit-backdrop-filter:none}
+.lg-out .legend .lg-h{padding:0 2px 7px}
+.lg-out .legend .lg-grp{display:grid;grid-template-columns:6.4em minmax(0,1fr);align-items:start;gap:6px;padding:5px 0;border-top:1px solid var(--rule)}
+.lg-out .legend .lg-sys{padding:5px 0 0 2px;letter-spacing:.02em}
+.lg-out .legend .lg-rows{display:flex;flex-wrap:wrap;gap:4px}
+.lg-out .legend button.row{width:auto;gap:6px;padding:3px 9px 3px 7px;border:1px solid var(--rule);border-radius:999px}
+.lg-out .legend small,.lg-out .legend .lg-sep{display:none}
+.lg-out .legend b{min-width:0;padding-left:2px;font-size:14px}
+.lg-out .legend:not(.min) .lg-foot{display:flex;margin-top:0;padding:7px 2px 0;border-top:1px solid var(--rule)}
+.lg-out .legend:not(.min) .lg-h .hint{display:inline}
+/* on a phone the place buttons keep one row, scrolling sideways if they must, and the zoom buttons sit above them instead of over 東部 */
+@media (max-width:560px){ .mapctl{right:12px} .mapctl .regions{flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none} .regions button{flex:none} .zoom{bottom:58px} }
+/* folded, the chips run on without the system names */
+.lg-out .legend.min{display:flex;flex-wrap:wrap;align-items:center;gap:4px;width:auto}
+.lg-out .legend.min .lg-grp,.lg-out .legend.min .lg-rows{display:contents}
+.lg-out .legend.min .lg-h{padding:0 6px 0 2px}
 </style>
 
 <div class="app">
@@ -562,7 +601,7 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax
       </svg>
       <div>
         <h1>台灣交通動態系統</h1>
-        <p>航空 × <b class="h">高鐵</b> × <b>臺鐵</b> × 機場捷運 × 高雄捷運 · 依航班查到機場的交通</p>
+        <p>航空 × <b class="h">高鐵</b> × <b>臺鐵</b> × 捷運與輕軌 · 依航班查到機場的交通</p>
       </div>
     </div>
     <nav class="sitenav" aria-label="系統切換"><a href="./" aria-current="page">地面交通・到機場</a><a href="air.html">航班世界地圖</a></nav>
@@ -590,7 +629,8 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax
 
   <main>
     <section class="mapwrap" aria-label="台灣高鐵、臺鐵、捷運路線與機場地圖">
-      <svg id="map" role="img" aria-label="台灣地圖與高鐵、臺鐵、捷運列車位置">
+      <div class="mapbox">
+      <svg id="map" role="img" aria-label="台灣地圖與高鐵、臺鐵、捷運列車位置及機場">
         <defs><pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="4" fill="var(--tra)" opacity=".35"/><rect width="2" height="4" fill="var(--tra)"/></pattern></defs>
         <rect id="sea" fill="var(--sea)"/>
         <g class="land" id="land"></g>
@@ -613,27 +653,16 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax
         <g id="trainLabels"></g>
         <g id="trainSel"></g>
       </svg>
-      <div class="ov legend" id="legend">
-        <div class="lg-h"><button class="lg-tog" id="lgTog" aria-expanded="true" title="收合或展開圖例">圖例</button><span class="hint">點選顯示或隱藏</span><span class="rc">運行中</span></div>
-        <div class="lg-sys">台灣高鐵</div>
-        <div id="lgH" role="group" aria-label="高鐵顯示"></div>
-        <div class="lg-sys">臺鐵</div>
-        <div id="lgKinds" role="group" aria-label="臺鐵車種篩選"></div>
-        <div class="lg-sys">捷運</div>
-        <div id="lgM" role="group" aria-label="捷運顯示"></div>
-        <div class="lg-foot"><span><span class="trk-h"></span> 高鐵</span><span><span class="trk"></span> 臺鐵 · 虛線為支線</span><span>雙鐵靠左、捷運靠右行駛，虛框為停靠中；捷運列車放大後顯示</span></div>
-      </div>
       <div class="mapctl">
         <div class="ov scalebar"><i id="scaleBar" style="width:60px"></i><span id="scaleTxt">50 km</span></div>
         <div class="ov regions" role="group" aria-label="地圖範圍">
           <button data-r="all" aria-pressed="true">全島</button>
           <button data-r="hsr" aria-pressed="false">高鐵全線</button>
-          <button data-r="north" aria-pressed="false">北部</button>
-          <button data-r="mid" aria-pressed="false">中部</button>
-          <button data-r="south" aria-pressed="false">南部</button>
+          <button data-r="tpe" aria-pressed="false">雙北</button>
+          <button data-r="tyc" aria-pressed="false">機捷</button>
+          <button data-r="txg" aria-pressed="false">臺中</button>
+          <button data-r="khh" aria-pressed="false">高雄</button>
           <button data-r="east" aria-pressed="false">東部</button>
-          <button data-r="tpe" aria-pressed="false">機捷</button>
-          <button data-r="khh" aria-pressed="false">高捷</button>
         </div>
       </div>
       <div class="ov zoom">
@@ -644,6 +673,14 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax
         <b id="offTitle">目前沒有列車運行</b>
         <span id="offText"></span>
         <div style="margin-top:10px"><button class="btn" data-jump="480">看 08:00</button></div>
+      </div>
+      </div>
+      <div class="ov legend" id="legend">
+        <div class="lg-h"><button class="lg-tog" id="lgTog" aria-expanded="true" title="收合或展開圖例">圖例</button><span class="hint">點選顯示或隱藏</span><span class="rc">運行中</span></div>
+        <div class="lg-grp"><div class="lg-sys">台灣高鐵</div><div class="lg-rows" id="lgH" role="group" aria-label="高鐵顯示"></div></div>
+        <div class="lg-grp"><div class="lg-sys">臺鐵</div><div class="lg-rows" id="lgKinds" role="group" aria-label="臺鐵車種篩選"></div></div>
+        <div id="lgM" role="group" aria-label="捷運路線顯示"></div>
+        <div class="lg-foot"><span><span class="trk-h"></span> 高鐵</span><span><span class="trk"></span> 臺鐵 · 虛線為支線</span><span>捷運靠右、雙鐵靠左行駛，虛框為停靠中；捷運列車放大後顯示</span></div>
       </div>
     </section>
 
@@ -664,16 +701,18 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax
             <div class="sys-sub" id="tSub"></div>
           </div>
           <div class="sys m">
-            <div class="sys-h"><b>捷運</b><small id="mTT"></small></div>
+            <div class="sys-h"><b>捷運・輕軌 五系統</b><small id="mTT"></small></div>
             <div class="sys-n"><b id="mTotal">0</b><span>本日班次</span></div>
             <div class="sys-n"><b id="mRun">0</b><span>目前運行</span></div>
-            <div class="sys-sub" id="mSub"></div>
+            <div class="sys-n"><b id="mLines">0</b><span>路線</span></div>
+            <div class="sys-n"><b id="mStations">0</b><span>車站</span></div>
+            <div class="msys" id="mSys"></div>
           </div>
           <div class="sys a">
             <div class="sys-h"><b>航班</b><small id="aTT"></small></div>
             <div class="sys-n"><b id="aTotal">0</b><span>本日出發</span></div>
             <div class="sys-n"><b id="aNext">0</b><span>3 小時內起飛</span></div>
-            <div class="sys-sub" id="aSub"></div>
+            <div class="msys" id="aSys"></div>
           </div>
         </div>
         <div class="chart-cap"><span>雙鐵一週班次 <small>週一至週日 · 兩列比例尺不同 · 點選切換日期</small></span></div>
@@ -739,7 +778,7 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax
       </section>
 
       <p class="foot">
-        資料來源：航班為<a href="air.html">航班世界地圖</a>所用的長榮、華航、星宇 2026/27 冬季班表（各航空公司官網時刻表與機場公告）；台灣高鐵〈2026/2/2 起適用時刻表〉、各期疏運時刻表（<a href="https://www.thsrc.com.tw/ArticleContent/a3b630bb-1066-4352-a1ef-58c7b4e8ef7c" target="_blank" rel="noopener">thsrc.com.tw</a>）、〈11/27 紅眼班次〉公告（<a href="https://www.thsrc.com.tw/ArticleContent/25425adb-288e-4a11-95ea-71e45184c4be" target="_blank" rel="noopener">thsrc.com.tw</a>）與〈11/6–12/20 週末短期增班〉附表（<a href="https://www.thsrc.com.tw/ArticleContent/eede9f9f-f46a-4235-8120-02676587ed79" target="_blank" rel="noopener">thsrc.com.tw</a>），各站到站時刻依高鐵官網時刻查詢逐班核對；臺鐵公司開放資料〈鐵路時刻表 JSON〉（<a href="https://ods.railway.gov.tw/tra-ods-web/ods/download/dataResource/railway_schedule/JSON/list" target="_blank" rel="noopener">ods.railway.gov.tw</a>）；桃園機場捷運與高雄捷運為交通部 <a href="https://tdx.transportdata.tw/" target="_blank" rel="noopener">TDX 運輸資料流通服務</a>的各站時刻表，本系統據以重建逐班列車，並於 2026/11/21 與桃園捷運、高雄捷運官網時刻表逐站核對，班次完全相同。列車與航班皆依表定時刻推算，不含誤點、取消等即時資訊；轉乘的步行與等車時間、往松山機場的台北捷運與往臺中機場的公車均為估計值，未納入國定假日班表。「提早 2 小時到機場」是一般建議，旺季或需托運、退稅時請再提早。本系統為非官方展示，實際行車與航班以各公司公告為準。
+        資料來源：航班為<a href="air.html">航班世界地圖</a>所用的長榮、華航、星宇 2026/27 冬季班表（各航空公司官網時刻表與機場公告）；台北捷運、新北捷運（環狀線、三鶯線、淡海輕軌、安坑輕軌）、桃園機場捷運、臺中捷運與高雄捷運（含高雄環狀輕軌）為交通部 <a href="https://tdx.transportdata.tw/" target="_blank" rel="noopener">TDX 運輸資料流通服務</a>的開放資料：有各站時刻表的路線，本系統據以重建逐班列車，並於 2026/12/15 逐站與各公司官網時刻表核對（台北捷運各站時刻表 PDF、桃園捷運與高雄捷運各站時刻表、新北捷運淡海輕軌與環狀線各站時刻表）。淡海輕軌與環狀線因 TDX 班表有誤，改用新北捷運官網時刻。文湖線與臺中捷運綠線沒有公開時刻表，班次依官方班距推估，各站首末班車與全程行車時間對齊官方公告；三鶯線假日依官方公告約 8 分鐘班距推估。台灣高鐵〈2026/2/2 起適用時刻表〉、各期疏運時刻表（<a href="https://www.thsrc.com.tw/ArticleContent/a3b630bb-1066-4352-a1ef-58c7b4e8ef7c" target="_blank" rel="noopener">thsrc.com.tw</a>）、〈11/27 紅眼班次〉公告（<a href="https://www.thsrc.com.tw/ArticleContent/25425adb-288e-4a11-95ea-71e45184c4be" target="_blank" rel="noopener">thsrc.com.tw</a>）與〈11/6–12/20 週末短期增班〉附表（<a href="https://www.thsrc.com.tw/ArticleContent/eede9f9f-f46a-4235-8120-02676587ed79" target="_blank" rel="noopener">thsrc.com.tw</a>），各站到站時刻依高鐵官網時刻查詢逐班核對；臺鐵公司開放資料〈鐵路時刻表 JSON〉（<a href="https://ods.railway.gov.tw/tra-ods-web/ods/download/dataResource/railway_schedule/JSON/list" target="_blank" rel="noopener">ods.railway.gov.tw</a>）。列車位置皆依表定時刻推算，不含誤點、停駛等即時營運資訊；轉乘的步行與等車時間為估計值，未納入國定假日班表與貓空纜車。本系統為非官方展示，實際行車以各公司公告為準。
       </p>
     </aside>
   </main>
@@ -812,19 +851,44 @@ const KINDS = {
 const GROUPS = [['hsr','高鐵','N700ST'],['e3','新自強','EMU3000',1],['pym','普悠瑪','TEMU2000',1],['trk','太魯閣','TEMU1000',1],['pp','推拉式自強','PP',1],
   ['jg','莒光','對號'],['qk','區間快','主要站停車'],['qj','區間','各站停車'],['oth','其他','柴聯自強・專開・普快']];
 const TRA_GROUPS = GROUPS.slice(1);
-const M_GROUPS = [['mx','機捷直達','台北—機場—環北'],['mc','機捷普通','各站停車'],['kr','高捷紅線','小港—岡山'],['ko','高捷橘線','哈瑪星—大寮']];
-GROUPS.push(...M_GROUPS);
-// 捷運 kinds; no is what stands in for a train number, since metro trains have none
+// 捷運: five systems. One colour and filter group per line (機場捷運 has two, by train type);
+// no is what stands in for a train number, since metro trains have none
+const M_SYS = [['TRTC','台北捷運','北捷'],['NTMC','新北捷運','新北捷'],['TYMC','桃園機場捷運','機捷'],['TMRT','臺中捷運','中捷'],['KRTC','高雄捷運','高捷']];
 const M_KINDS = {
-  mx:{g:'mx', no:'直達', name:'機捷直達車', label:'機場捷運直達車', series:'桃園機場捷運', vmax:100,
+  tbr:{op:'TRTC', line:'BR', no:'文湖', name:'文湖線', sub:'動物園—南港展覽館', vmax:70,
+    fleet:'<b>台北捷運文湖線</b>（棕線）是膠輪中運量系統，全線無人駕駛，自動物園經松山機場、內湖到南港展覽館。'},
+  tr: {op:'TRTC', line:'R', no:'淡信', name:'淡水信義線', sub:'淡水—廣慈/奉天宮', vmax:80,
+    fleet:'<b>台北捷運淡水信義線</b>（紅線）自淡水經士林、台北車站、台北101/世貿到廣慈/奉天宮，部分班次只行駛北投—大安；北投站另有往新北投的支線。'},
+  tg: {op:'TRTC', line:'G', no:'松新', name:'松山新店線', sub:'新店—松山', vmax:80,
+    fleet:'<b>台北捷運松山新店線</b>（綠線）自新店經公館、西門、南京復興到松山，尖峰加開台電大樓—松山區間車；七張站另有往小碧潭的支線。'},
+  to: {op:'TRTC', line:'O', no:'中蘆', name:'中和新蘆線', sub:'南勢角—迴龍・蘆洲', vmax:80,
+    fleet:'<b>台北捷運中和新蘆線</b>（橘線）自南勢角出發，過大橋頭後分為往迴龍（新莊）與往蘆洲兩條路線，兩種班次交替發車。'},
+  tbl:{op:'TRTC', line:'BL', no:'板南', name:'板南線', sub:'頂埔—南港展覽館', vmax:80,
+    fleet:'<b>台北捷運板南線</b>（藍線）自頂埔經板橋、台北車站、市政府到南港展覽館，約半數班次只行駛亞東醫院—南港展覽館；板橋、台北車站、南港可轉乘高鐵與臺鐵。'},
+  ny: {op:'NTMC', line:'Y', no:'環狀', name:'環狀線', sub:'大坪林—新北產業園區', vmax:70,
+    fleet:'<b>環狀線</b>（黃線）由新北捷運公司營運，是無人駕駛的中運量系統，自大坪林經中和、板橋、新莊到新北產業園區，串連新店、中和新蘆、板南各線與機場捷運。'},
+  nlb:{op:'NTMC', line:'LB', no:'三鶯', name:'三鶯線', sub:'頂埔—鶯桃福德', vmax:70,
+    fleet:'<b>三鶯線</b>由新北捷運公司營運，自板南線頂埔站經三峽、台北大學、鶯歌到鶯桃福德。'},
+  nv: {op:'NTDLRT', sys:'NTMC', line:'V', no:'淡海', name:'淡海輕軌', sub:'紅樹林—崁頂・漁人碼頭', vmax:50,
+    fleet:'<b>淡海輕軌</b>由新北捷運公司營運，自淡水信義線紅樹林站出發，經淡江大學、淡海新市鎮到崁頂（綠山線），另一路在濱海沙崙分岔，經台北海洋大學、沙崙到淡水漁人碼頭（藍海線）。'},
+  na: {op:'NTALRT', sys:'NTMC', line:'K', no:'安坑', name:'安坑輕軌', sub:'雙城—十四張', vmax:50,
+    fleet:'<b>安坑輕軌</b>由新北捷運公司營運，自新店安坑的雙城經安康到十四張，在十四張站轉乘環狀線；尖峰另有安康—十四張的區間車。'},
+  mx: {op:'TYMC', line:'A', no:'直達', name:'機捷直達車', label:'機場捷運直達車', sub:'台北—機場—環北', vmax:100,
     fleet:'<b>桃園機場捷運直達車</b>（紫色列車）只停靠台北車站、新北產業園區、長庚醫院與機場第一、第二航廈，部分班次延駛至高鐵桃園與環北；台北車站到第一航廈約 36 分鐘，車上設有行李架。'},
-  mc:{g:'mc', no:'普通', name:'機捷普通車', label:'機場捷運普通車', series:'桃園機場捷運', vmax:100,
+  mc: {op:'TYMC', line:'A', no:'普通', name:'機捷普通車', label:'機場捷運普通車', sub:'台北車站—老街溪', vmax:100,
     fleet:'<b>桃園機場捷運普通車</b>（藍色列車）行駛台北車站至老街溪，各站停車，部分班次只行駛區間。'},
-  kr:{g:'kr', no:'紅線', name:'高捷紅線', label:'高雄捷運紅線', series:'高雄捷運', vmax:80,
+  cg: {op:'TMRT', line:'G', no:'綠線', name:'中捷綠線', label:'臺中捷運綠線', sub:'北屯總站—高鐵臺中', vmax:70,
+    fleet:'<b>臺中捷運綠線</b>（烏日文心北屯線）自北屯總站沿文心路經市政府、大慶到高鐵臺中站，全線高架、無人駕駛。'},
+  kr: {op:'KRTC', line:'R', no:'紅線', name:'高捷紅線', label:'高雄捷運紅線', sub:'小港—岡山', vmax:80,
     fleet:'<b>高雄捷運紅線</b>自小港經高雄國際機場、高雄車站、左營（高鐵）到岡山車站，全線各站停車。'},
-  ko:{g:'ko', no:'橘線', name:'高捷橘線', label:'高雄捷運橘線', series:'高雄捷運', vmax:80,
+  ko: {op:'KRTC', line:'O', no:'橘線', name:'高捷橘線', label:'高雄捷運橘線', sub:'哈瑪星—大寮', vmax:80,
     fleet:'<b>高雄捷運橘線</b>自哈瑪星經美麗島、鳳山到大寮，在美麗島站與紅線轉乘。'},
+  kc: {op:'KLRT', sys:'KRTC', line:'C', no:'輕軌', name:'高雄環狀輕軌', label:'高雄環狀輕軌', sub:'環狀・籬仔內起訖', vmax:50,
+    fleet:'<b>高雄環狀輕軌</b>全線 38 站、約 22 公里，繞行一圈約 90 分鐘：自籬仔內沿凱旋路、夢時代、高雄展覽館、駁二、哈瑪星、美術館、大順路再回到籬仔內，分順時針與逆時針兩個方向行駛。'},
 };
+for (const [g,k] of Object.entries(M_KINDS)){ k.g=g; k.sys=k.sys||k.op; k.series=M_SYS.find(s=>s[0]===k.sys)[1]; k.label=k.label||k.series+k.name; }
+const M_GROUPS = Object.values(M_KINDS).map(k=>[k.g,k.name,k.sub]);
+GROUPS.push(...M_GROUPS);
 const H_N = 12;  // 高鐵 stations; a node number is the 高鐵 station, or H_N + the 臺鐵 station
 
 const LINES = D.lines;
@@ -1020,31 +1084,43 @@ const H_ADD = (HD.added||[]).map((s,k)=>{
 });
 const typeLabel = tr => tr.nStops===12 ? '每站停靠' : `停靠 ${tr.nStops} 站`;
 
-/* ════════ 捷運: 桃園機場捷運 and 高雄捷運, one run per train rebuilt from the station timetables ════════ */
+/* ════════ 捷運: one run per train, rebuilt from the station timetables or laid out from the headways ════════ */
 const M0 = H_N + ST.length;   // node number of the first 捷運 station
-const MS = MD.stations.map(([line,code,zh,en,lat,lon],i)=>{ const [x,y]=proj(lat,lon); return {i,line,code,zh,en,lat,lon,x,y}; });
+const MS = MD.stations.map(([line,code,zh,en,lat,lon],i)=>{ const [x,y]=proj(lat,lon); return {i,line,code,zh,en,lat,lon,x,y,dirs:new Set()}; });
+const M_SYSOF = Object.fromEntries(M_SYS.map(([op,name,short],i)=>[op,{i,op,name,short}]));
+// a line has one path per branch (中和新蘆線: to 迴龍 and to 蘆洲); a train runs along one of them
 const ML = MD.lines.map((l,i)=>{
-  const cum=[0]; l.stations.forEach((s,k)=>{ if (k){ const p=MS[l.stations[k-1]]; cum.push(cum[k-1]+Math.hypot(MS[s].x-p.x,MS[s].y-p.y)); } MS[s].k=k; MS[s].s=cum[k]; });
-  const first=MS[l.stations[0]].zh, last=MS[l.stations[l.stations.length-1]].zh;
-  return {...l, i, cum, g:l.id==='A'?'mc':l.id==='R'?'kr':'ko', short:l.id==='A'?'機捷':'高捷', ends:{f:last,b:first}};
+  const paths=l.paths.map(sts=>{ const cum=[0]; sts.forEach((s,k)=>{ if (k){ const p=MS[sts[k-1]]; cum.push(cum[k-1]+Math.hypot(MS[s].x-p.x,MS[s].y-p.y)); } });
+    // a loop (高雄環狀輕軌) lists its first station again at the end; at keeps the first place
+    const at=new Map(); sts.forEach((s,k)=>{ if (!at.has(s)) at.set(s,k); });
+    return {sts,cum,at,loop:sts.length>2&&sts[0]===sts[sts.length-1]}; });
+  const K=Object.values(M_KINDS).find(k=>k.op===l.op&&k.line===l.id&&k.g!=='mx'), stations=[...new Set(l.paths.flat())], sys=M_SYSOF[K.sys];
+  stations.forEach((s,k)=>MS[s].k=k);
+  const uniq=a=>[...new Set(a)].join('・');
+  return {...l, i, paths, stations, sys, g:K.g, short:sys.short, tag:l.op==='TYMC'?'機捷':K.no, full:/捷運|高雄/.test(l.name)?l.name:sys.name+l.name, ...(e=>paths[0].loop
+      ? {ends:e, dn:{f:'順時針（夢時代→哈瑪星→美術館→科工館）', b:'逆時針（科工館→美術館→哈瑪星→夢時代）'}, span:'環狀'}
+      : {ends:e, dn:{f:'往 '+e.f, b:'往 '+e.b}, span:e.b+'→'+e.f})({f:uniq(paths.map(p=>MS[p.sts[p.sts.length-1]].zh)), b:uniq(paths.map(p=>MS[p.sts[0]].zh))})};
 });
-const mCode = c => MS.findIndex(s=>s.code===c);
 const M_PRE=1, M_DWELL=0.4, M_POST=2;
-const TRAINS_M = MD.trips.map(([li,kind,dir,p,o,t0,mask],id)=>{
-  const L=ML[li], K=M_KINDS[li===0?(kind===2?'mx':'mc'):L.g], off=MD.offsets[o];
-  const stops=MD.patterns[p].map((st,j)=>{ const t=t0+off[j]; return {j,st,n:M0+st,tA:t,tD:t,arr:t-M_DWELL,dep:t,s:MS[st].s}; });
+const TRAINS_M = MD.trips.map(([li,kind,dir,pi,p,o,t0,mask],id)=>{
+  const L=ML[li], P=L.paths[pi], K=M_KINDS[L.op==='TYMC'&&kind===2?'mx':L.g], off=MD.offsets[o];
+  // on a loop the shared first-and-last station is the path's start for a clockwise departure and its end for an arrival
+  const stops=MD.patterns[p].map((st,j)=>{ const t=t0+off[j], k=P.loop&&st===P.sts[0] ? ((j===0)===!dir ? 0 : P.sts.length-1) : P.at.get(st); return {j,st,k,n:M0+st,tA:t,tD:t,arr:t-M_DWELL,dep:t,s:P.cum[k]}; });
   const a=stops[0], z=stops[stops.length-1]; a.arr=a.tD-M_PRE; z.arr=z.tA; z.dep=z.tA+M_POST;
-  return {sys:'M', key:'M'+id, id, no:K.no, kind:K, g:K.g, local:true, line:L, dir:dir?'b':'f', days:mask, stops, stopAt:new Map(stops.map(s=>[s.st,s])),
+  for (let j=0;j<stops.length-1;j++) MS[stops[j].st].dirs.add(dir?'b':'f');
+  return {sys:'M', key:'M'+id, id, no:K.no, kind:K, g:K.g, local:true, line:L, path:P, est:L.est, dir:dir?'b':'f', days:mask, stops, stopAt:new Map([...stops].reverse().map(s=>[s.st,s])),
     from:a.st, to:z.st, start:a.arr, end:z.dep, first:a.tD, last:z.tA, nStops:stops.length};
 });
 const M_BYWD = WK.map((_,d)=>TRAINS_M.filter(t=>t.days>>d&1));
 function pointAtM(tr,s){
-  const L=tr.line, C=L.cum; s=Math.max(0,Math.min(C[C.length-1],s));
+  const P=tr.path, C=P.cum; s=Math.max(0,Math.min(C[C.length-1],s));
   let lo=0,hi=C.length-1; while(hi-lo>1){ const m=(lo+hi)>>1; if (C[m]<=s) lo=m; else hi=m; }
-  const A=MS[L.stations[lo]], B=MS[L.stations[hi]], dx=B.x-A.x, dy=B.y-A.y, len=Math.hypot(dx,dy)||1, f=(s-C[lo])/((C[hi]-C[lo])||1), sg=tr.dir==='f'?1:-1;
+  const A=MS[P.sts[lo]], B=MS[P.sts[hi]], dx=B.x-A.x, dy=B.y-A.y, len=Math.hypot(dx,dy)||1, f=(s-C[lo])/((C[hi]-C[lo])||1), sg=tr.dir==='f'?1:-1;
   return {x:A.x+dx*f, y:A.y+dy*f, tx:sg*dx/len, ty:sg*dy/len};
 }
 const mDays = tr => tr.days===127 ? '每日行駛' : '週'+WK.filter((_,d)=>tr.days>>d&1).join('')+' 行駛';
+// a line is on the map when its group is switched on (機場捷運: either of its two)
+const mShown = L => state.show.has(L.g) || (L.op==='TYMC' && state.show.has('mx'));
 
 const BYKEY = new Map([...H_REG.trains, ...H_SP.flatMap(s=>s.trains), ...H_ADD.flatMap(s=>s.trains), ...TRAINS_T, ...TRAINS_M].map(t=>[t.key,t]));
 
@@ -1080,8 +1156,8 @@ const hsrTTLabel = i => { const h=hsrDay(i); return h.tt.regular ? `週${WK[h.wd
 /* ── train helpers shared by the three systems ─────────────────────────────── */
 const stName = (tr,i) => tr.sys==='H' ? HS[i].zh : tr.sys==='M' ? MS[i].zh : ST[i].zh;
 const sysName = tr => tr.sys==='H' ? '高鐵' : tr.sys==='M' ? tr.line.short : '臺鐵';
-const dirTxt = tr => tr.sys==='M' ? '往'+MS[tr.to].zh : DIRNAME[tr.dir];
-const toName = tr => stName(tr,tr.to)+(tr.sys==='T' && tr.to===tr.from?'（環島）':'');
+const dirTxt = tr => tr.sys==='M' ? (tr.path.loop ? tr.line.dn[tr.dir].slice(0,3) : '往'+MS[tr.to].zh) : DIRNAME[tr.dir];
+const toName = tr => stName(tr,tr.to)+(tr.to!==tr.from ? '' : tr.sys==='T' ? '（環島）' : tr.sys==='M' ? `（${tr.line.dn[tr.dir].slice(0,3)}）` : '');
 const kindName = tr => tr.sys==='H' ? '高鐵' : tr.kind.name;
 const subTxt = tr => tr.sys==='H' ? `${DIRNAME[tr.dir]} · ${typeLabel(tr)}` : tr.sys==='M' ? `${tr.kind.name} · 停靠 ${tr.nStops} 站` : `${tr.kind.name} · ${viaTxt(tr)}`;
 function trainState(tr,t){
@@ -1141,20 +1217,42 @@ const CONN = new Map();   // node → [{to, min, how}]
 const link = (a,b,min,how) => { if (!CONN.has(a)) CONN.set(a,[]); if (!CONN.has(b)) CONN.set(b,[]);
   CONN.get(a).push({to:b,min,how}); CONN.get(b).push({to:a,min,how}); };
 for (const [h,t,min,how] of LINKS) link('H'+h,'T'+BYNAME.get(t),min,how);
-// 捷運 and the airports: [node, node, minutes incl. walking and waiting, how]. 松山機場 is reached by 台北捷運 and
-// 臺中機場 by city bus, neither of which is in the data, so those two are flat estimates that count as a change
-const M_ = c => 'M'+mCode(c), T_ = n => BYNAME.has(n) ? 'T'+BYNAME.get(n) : null;
-const XLINKS = [['H1',M_('A1'),12,'步行轉乘'],[T_('臺北'),M_('A1'),12,'步行轉乘'],['H3',M_('A18'),8,'車站相連'],
-  [M_('A12'),'X0',5,'步行至航廈'],[M_('A13'),'X1',5,'步行至航廈'],
-  ['H1','X2',28,'台北捷運接駁'],[T_('臺北'),'X2',28,'台北捷運接駁'],['H0','X2',30,'台北捷運接駁'],[T_('南港'),'X2',30,'台北捷運接駁'],[T_('松山'),'X2',25,'台北捷運接駁'],
-  ['H6','X3',55,'公車接駁'],[T_('沙鹿'),'X3',25,'公車接駁'],[T_('臺中'),'X3',65,'公車接駁'],
-  [M_('R4'),'X4',6,'步行至航廈'],
-  ['H11',M_('R16'),8,'車站相連'],[T_('新左營'),M_('R16'),8,'車站相連'],[T_('高雄'),M_('R11'),6,'站內轉乘'],
-  [T_('橋頭'),M_('R23'),5,'車站相連'],[T_('岡山'),M_('RK1'),5,'車站相連'],[M_('R10'),M_('O5'),4,'站內轉乘']];
+// interchanges inside one metro network are the stations of different lines that share a name
+// (台北捷運 and 新北捷運 are one network: 板橋, 大坪林, 頂埔 …)
+const NET_OF = {TRTC:'TP', NTMC:'TP', NTDLRT:'TP', NTALRT:'TP', TYMC:'TY', TMRT:'TC', KRTC:'KH', KLRT:'KH'};
+const netKey_ = s => NET_OF[ML[s.line].op]+'|'+s.zh;
+const M_SAME = new Map(); MS.forEach(s=>{ const k=netKey_(s); if (!M_SAME.has(k)) M_SAME.set(k,[]); M_SAME.get(k).push(s.i); });
+for (const g of M_SAME.values()) for (let a=0;a<g.length;a++) for (let b=a+1;b<g.length;b++)
+  link('M'+g[a],'M'+g[b], ML[MS[g[a]].line].op===ML[MS[g[b]].line].op ? 4 : 6, '站內轉乘');
+// the other changes: [node, node, minutes incl. walking and waiting, how]
+const M_ = (op,lid,zh) => { const s=MS.find(s=>s.zh===zh && ML[s.line].op===op && ML[s.line].id===lid); return s ? 'M'+s.i : null; };
+const T_ = n => BYNAME.has(n) ? 'T'+BYNAME.get(n) : null;
+const XLINKS = [
+  ['H1',M_('TRTC','BL','台北車站'),8,'站內轉乘'],['H1',M_('TRTC','R','台北車站'),8,'站內轉乘'],[T_('臺北'),M_('TRTC','BL','台北車站'),8,'站內轉乘'],[T_('臺北'),M_('TRTC','R','台北車站'),8,'站內轉乘'],
+  ['H1',M_('TYMC','A','台北車站'),12,'步行轉乘'],[T_('臺北'),M_('TYMC','A','台北車站'),12,'步行轉乘'],
+  [M_('TYMC','A','台北車站'),M_('TRTC','BL','台北車站'),10,'地下街步行'],[M_('TYMC','A','台北車站'),M_('TRTC','R','台北車站'),10,'地下街步行'],[M_('TYMC','A','台北車站'),M_('TRTC','G','北門'),6,'地下街步行'],
+  ['H2',M_('TRTC','BL','板橋'),7,'站內轉乘'],[T_('板橋'),M_('TRTC','BL','板橋'),7,'站內轉乘'],['H2',M_('NTMC','Y','板橋'),8,'步行轉乘'],[T_('板橋'),M_('NTMC','Y','板橋'),8,'步行轉乘'],
+  ['H0',M_('TRTC','BL','南港'),7,'站內轉乘'],[T_('南港'),M_('TRTC','BL','南港'),7,'站內轉乘'],
+  [T_('松山'),M_('TRTC','G','松山'),6,'車站相連'],
+  [M_('NTMC','Y','新埔民生'),M_('TRTC','BL','新埔'),7,'站外轉乘'],
+  [M_('TYMC','A','三重'),M_('TRTC','O','三重'),6,'站內轉乘'],[M_('TYMC','A','新北產業園區'),M_('NTMC','Y','新北產業園區'),5,'站內轉乘'],
+  [T_('鶯歌'),M_('NTMC','LB','鶯歌車站'),6,'車站相連'],
+  ['H3',M_('TYMC','A','高鐵桃園'),8,'車站相連'],
+  ['H6',M_('TMRT','G','高鐵臺中'),8,'車站相連'],[T_('新烏日'),M_('TMRT','G','高鐵臺中'),8,'車站相連'],[T_('大慶'),M_('TMRT','G','大慶'),5,'車站相連'],[T_('松竹'),M_('TMRT','G','松竹'),5,'車站相連'],
+  ['H11',M_('KRTC','R','左營'),8,'車站相連'],[T_('新左營'),M_('KRTC','R','左營'),8,'車站相連'],[T_('高雄'),M_('KRTC','R','高雄車站'),6,'站內轉乘'],
+  [T_('橋頭'),M_('KRTC','R','橋頭火車站'),5,'車站相連'],[T_('岡山'),M_('KRTC','R','岡山車站'),5,'車站相連'],
+  [M_('KLRT','C','前鎮之星'),M_('KRTC','R','凱旋'),5,'站外轉乘'],[M_('KLRT','C','愛河之心'),M_('KRTC','R','凹子底'),5,'站外轉乘'],[M_('KLRT','C','凱旋公園'),M_('KRTC','O','苓雅運動園區'),5,'站外轉乘'],
+  [T_('鼓山'),M_('KLRT','C','鼓山'),4,'車站相連'],[T_('美術館'),M_('KLRT','C','臺鐵美術館'),4,'車站相連'],[T_('科工館'),M_('KLRT','C','科工館'),4,'車站相連'],
+  // the airports: 桃園 and 高雄 by their metro stations, 松山 by 文湖線; 臺中 has only city buses, not in the data,
+  // so its links are flat estimates that count as a change
+  [M_('TYMC','A','機場第一航廈'),'X0',5,'步行至航廈'],[M_('TYMC','A','機場第二航廈'),'X1',5,'步行至航廈'],
+  [M_('TRTC','BR','松山機場'),'X2',4,'步行至航廈'],[M_('KRTC','R','高雄國際機場'),'X4',6,'步行至航廈'],
+  ['H6','X3',55,'公車接駁'],[T_('沙鹿'),'X3',25,'公車接駁'],[T_('臺中'),'X3',65,'公車接駁']];
 for (const [a,b,min,how] of XLINKS) if (a && b) link(a,b,min,how);
-// a place is what a traveller picks: every 高鐵 station and every served 臺鐵 station; 南港・臺北・板橋 are one building
+// a place is what a traveller picks: a metro station (interchange stations of one network are one place),
+// every 高鐵 station and every served 臺鐵 station; 南港・臺北・板橋 are one building for the two railways
 const PLACES=[], PLACE_OF=new Map();
-function addPlace(p){ p.id=PLACES.length; p.nodes=[...(p.h!=null?['H'+p.h]:[]), ...(p.t!=null?['T'+p.t]:[]), ...(p.m!=null?['M'+p.m]:[]), ...(p.x!=null?['X'+p.x]:[])]; p.nodes.forEach(n=>PLACE_OF.set(n,p.id)); PLACES.push(p); return p; }
+function addPlace(p){ p.id=PLACES.length; p.nodes=[...(p.h!=null?['H'+p.h]:[]), ...(p.t!=null?['T'+p.t]:[]), ...(p.ms||[]).map(m=>'M'+m), ...(p.x!=null?['X'+p.x]:[])]; p.nodes.forEach(n=>PLACE_OF.set(n,p.id)); PLACES.push(p); return p; }
 HS.forEach(h=>{ const t=SHARED[h.i]!=null?BYNAME.get(SHARED[h.i]):null;
   addPlace(t!=null ? {name:ST[t].zh, label:`${ST[t].zh}（高鐵・臺鐵）`, h:h.i, t} : {name:'高鐵'+h.zh, label:`高鐵${h.zh}站`, h:h.i, t:null}); });
 // station lists: loop order first, then branch lines
@@ -1165,13 +1263,16 @@ const placeLines=[]; { const seen=new Set();
   // anything else (蘇澳) goes right after a neighbour already listed
   for (const s of ST) if (s.stop && !seen.has(s.i)){ const g=placeLines.find(g=>s.nb.some(n=>g.ids.includes(PLACE_OF.get('T'+n))));
     if (g){ const at=g.ids.findIndex(id=>s.nb.some(n=>PLACE_OF.get('T'+n)===id)); g.ids.splice(at+1,0,placeOf(s.i)); seen.add(s.i); } } }
-const AP_PLACE = XN.map((x,k)=>addPlace({name:x.name, label:x.name, x:k}).id);
-const mPlaceLines = ML.map(l=>({label:`${l.name}（${l.ends.b}→${l.ends.f}）`, ids:l.stations.map(s=>addPlace({name:l.short+MS[s].zh, label:`${MS[s].code} ${MS[s].zh}`, m:s}).id)}));
+const mPlace = s => { const S=MS[s]; if (!PLACE_OF.has('M'+s)){ const ms=M_SAME.get(netKey_(S));
+  addPlace({name:ML[S.line].short+S.zh, label:`${ms.map(m=>MS[m].code).join('・')} ${S.zh}`, ms}); } return PLACE_OF.get('M'+s); };
+const mPlaceLines = ML.map(l=>({label:`${l.full}（${l.span}）`, ids:l.stations.map(mPlace)}));
 const optGroup = g => `<optgroup label="${esc(g.label)}">${g.ids.map(id=>`<option value="${id}">${esc(PLACES[id].label)}</option>`).join('')}</optgroup>`;
+const AP_PLACE = XN.map((x,k)=>addPlace({name:x.name, label:x.name, x:k}).id);
+// station lists: the airports, 高鐵, then 臺鐵 by line, then the metro lines
 const placeOptions = optGroup({label:'機場', ids:AP_PLACE}) + `<optgroup label="高鐵（南港→左營）">${HS.map(h=>{ const p=PLACES[PLACE_OF.get('H'+h.i)]; return `<option value="${p.id}">${esc(p.label)}</option>`; }).join('')}</optgroup>`
-  + mPlaceLines.map(optGroup).join('') + placeLines.map(optGroup).join('');
+  + placeLines.map(optGroup).join('') + mPlaceLines.map(optGroup).join('');
 const nodeName = n => { const i=+n.slice(1); return n[0]==='H' ? '高鐵'+HS[i].zh : n[0]==='M' ? ML[MS[i].line].short+MS[i].zh : n[0]==='X' ? XN[i].name : ST[i].zh; };
-const placeIdByName = n => PLACES.findIndex(p=>p.name===n);
+const placeIdByName = n => Math.max(0,PLACES.findIndex(p=>p.name===n));
 
 /* ── clock / simulation state ─────────────────────────────── */
 const state={mode:'live', di:0, min:480, speed:60, playing:true, sel:null, place:placeIdByName('臺北'), tab:'fly', region:'all',
@@ -1211,8 +1312,8 @@ const loopD=CHAINS.filter(c=>c.line).map(c=>`<path d="${chainD(c)}"/>`).join('')
 $('loopc').innerHTML=loopD; $('loopi').innerHTML=loopD;
 const hsrD='M'+PX.map((x,i)=>x.toFixed(1)+','+PY[i].toFixed(1)).join('L');
 $('hsrLine').setAttribute('d',hsrD); $('hsrCasing').setAttribute('d',hsrD);
-const mLineD = (l,a=0,b=l.stations.length-1) => 'M'+l.stations.slice(Math.min(a,b),Math.max(a,b)+1).map(i=>MS[i].x.toFixed(1)+','+MS[i].y.toFixed(1)).join('L');
-$('mlines').innerHTML=ML.map(l=>`<path class="mcase" d="${mLineD(l)}"/><path class="mline k-${l.g}" d="${mLineD(l)}"/>`).join('');
+const mLineD = (p,a=0,b=p.sts.length-1) => 'M'+p.sts.slice(Math.min(a,b),Math.max(a,b)+1).map(i=>MS[i].x.toFixed(1)+','+MS[i].y.toFixed(1)).join('L');
+$('mlines').innerHTML=ML.map(l=>l.paths.map(p=>`<path class="mcase" d="${mLineD(p)}"/>`).join('')).join('')+ML.map(l=>l.paths.map(p=>`<path class="mline k-${l.g}" data-ml="${l.i}" d="${mLineD(p)}"/>`).join('')).join('');
 const tropicY=(LAT0-23.4365)*K; $('tropic').setAttribute('d',`M-${W} ${tropicY}H${W*2}`);
 
 const fixed=[]; // elements kept at constant screen size: {el,x,y}
@@ -1251,22 +1352,23 @@ const hsEls=HS.map(s=>{
   addFixed(g,p.x,p.y,$('hstations')); return g;
 });
 
-// 捷運 stations: termini, interchanges and airport stations show first; labels alternate sides along east–west runs
-const M_KEYST=new Set(['A1','A12','A13','A18','A22','R3','R4','R10','R11','R16','RK1','O1','OT1']);
+// 捷運 stations: termini and interchanges show first; an interchange is labelled once;
+// labels alternate sides along east–west runs
 const msEls=MS.map(s=>{
-  const L=ML[s.line], key=M_KEYST.has(s.code), a=MS[L.stations[Math.max(0,s.k-1)]], b=MS[L.stations[Math.min(L.stations.length-1,s.k+1)]];
-  const ew=Math.abs(b.x-a.x)>Math.abs(b.y-a.y), [lx,ly,anc]=ew ? [0,s.k%2?16:-9,'middle'] : L.id==='R' ? [9,4,'start'] : [-9,4,'end'];
-  const g=svgEl('g',{class:`ms k-${L.g}${key?' key':''}`,'data-ms':s.i,role:'button','aria-label':L.name+s.zh+'站'});
+  const L=ML[s.line], P=L.paths.find(p=>p.at.has(s.i)), k=P.at.get(s.i), a=MS[P.sts[Math.max(0,k-1)]], b=MS[P.sts[Math.min(P.sts.length-1,k+1)]];
+  const same=M_SAME.get(netKey_(s)), key=L.paths.some(p=>p.sts[0]===s.i||p.sts[p.sts.length-1]===s.i) || CONN.has('M'+s.i), dup=same[0]!==s.i;
+  const ew=Math.abs(b.x-a.x)>Math.abs(b.y-a.y), [lx,ly,anc]=ew ? [0,k%2?16:-9,'middle'] : [9,4,'start'];
+  const g=svgEl('g',{class:`ms k-${L.g}${key?' key':''}${dup?' dup':''}`,'data-ms':s.i,role:'button','aria-label':L.full+s.zh+(s.zh.endsWith('站')?'':'站')});
   g.innerHTML=`<circle class="hit" r="10"/><circle class="dot" r="${key?3.6:2.5}"/><g class="lab"><text class="zh" x="${lx}" y="${ly}" text-anchor="${anc}">${esc(s.zh)}</text></g>`;
   addFixed(g,s.x,s.y,$('mstations')); return g;
 });
+
 const apEls=AP.map((a,k)=>{
   const [x,y]=proj(a.lat,a.lon), [lx,ly,anc]=a.lbl;
   const g=svgEl('g',{class:'ap','data-ap':k,role:'button','aria-label':a.full+'，查看出發航班'});
   g.innerHTML=`<circle class="hit" r="15"/><circle class="dot" r="9.5"/><path class="pl" d="M0,-6.4C.9,-6.4 1.3,-5.2 1.3,-3.8V-1.6L6.8,1.8V3.4L1.3,1.7V4.4L3,5.7V6.8L0,6L-3,6.8V5.7L-1.3,4.4V1.7L-6.8,3.4V1.8L-1.3,-1.6V-3.8C-1.3,-5.2 -.9,-6.4 0,-6.4Z"/><g class="lab"><text class="zh" x="${lx}" y="${ly}" text-anchor="${anc}">${a.name}</text><text class="en" x="${lx}" y="${ly+11}" text-anchor="${anc}">${a.code}</text></g>`;
   addFixed(g,x,y,$('airports')); return g;
 });
-
 let pxPerUnit=1, mapRect={width:1,height:1};
 function measure(){ mapRect=svg.getBoundingClientRect(); applyVB(); }
 function applyVB(){
@@ -1274,11 +1376,21 @@ function applyVB(){
   pxPerUnit=Math.min(mapRect.width/vb.w, mapRect.height/vb.h)||1;
   const k=1/pxPerUnit;
   for (const f of fixed) f.el.setAttribute('transform',`translate(${f.x} ${f.y}) scale(${k})`);
-  svg.classList.toggle('z2',pxPerUnit>=0.36); svg.classList.toggle('z3',pxPerUnit>=0.8); svg.classList.toggle('z4',pxPerUnit>=1.7);
+  svg.classList.toggle('z2',pxPerUnit>=0.36); svg.classList.toggle('z3',pxPerUnit>=0.8); svg.classList.toggle('z4',pxPerUnit>=1.7); svg.classList.toggle('z5',pxPerUnit>=3.6);
   const pxPerKm=pxPerUnit/KM_PER_UNIT; const km=[2,5,10,20,50,100,200].find(v=>v*pxPerKm>=55)||200;
   $('scaleBar').style.width=(km*pxPerKm).toFixed(0)+'px'; $('scaleTxt').textContent=km+' km';
 }
 new ResizeObserver(measure).observe(svg);
+// the legend sits on the map only when the map is wide enough for it to stay west of the island; otherwise it goes below.
+// Below the map it starts open on a phone and folded beside the side panel, where it takes height from the map
+const mapwrap=document.querySelector('.mapwrap');
+let lgOut=null;
+function placeLegend(){
+  const out=mapwrap.clientWidth<880; if (out===lgOut) return;
+  lgOut=out; mapwrap.classList.toggle('lg-out',out);
+  foldLegend(out ? matchMedia('(min-width:961px)').matches : mapwrap.clientHeight<1000);
+}
+new ResizeObserver(placeLegend).observe(mapwrap);
 
 function fitBox(b){ // expand bbox to the container aspect
   const ar=mapRect.width/mapRect.height||0.7; let {x,y,w,h}=b;
@@ -1286,11 +1398,12 @@ function fitBox(b){ // expand bbox to the container aspect
   return {x,y,w,h};
 }
 const geoBox=(lat0,lat1,lon0,lon1)=>{ const [x0,y1]=proj(lat0,lon0), [x1,y0]=proj(lat1,lon1); return {x:x0,y:y0,w:x1-x0,h:y1-y0}; };
-// on a wide map the island sits right of centre, clear of the open legend; on a phone, below it
-const REGIONS={ all:()=>geoBox(21.88,mapRect.width<520?25.7:25.32,mapRect.width>=880?119.55:119.95,122.05), hsr:()=>geoBox(22.55,25.15,119.95,121.75),
+// when the legend is on the map the island sits right of centre, clear of it
+const REGIONS={ all:()=>geoBox(21.88,25.32,lgOut?119.95:119.55,122.05), hsr:()=>geoBox(22.55,25.15,119.95,121.75),
   north:()=>geoBox(24.55,25.22,120.8,121.98), mid:()=>geoBox(23.4,24.75,120.15,120.98),
   south:()=>geoBox(22.25,23.5,120.05,121.0), east:()=>geoBox(22.6,24.82,120.95,121.98),
-  tpe:()=>geoBox(24.92,25.13,121.14,121.58), khh:()=>geoBox(22.54,22.81,120.22,120.44) };
+  tpe:()=>geoBox(24.925,25.215,lgOut?121.33:121.27,121.65), tyc:()=>geoBox(24.93,25.13,121.17,121.54),
+  txg:()=>geoBox(24.085,24.215,lgOut?120.59:120.55,120.74), khh:()=>geoBox(22.54,22.81,lgOut?120.22:120.16,120.44) };
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let fly=null;
 function flyTo(target){
@@ -1331,7 +1444,7 @@ function endPtr(e){
   if (!ptrs.has(e.pointerId)) return; ptrs.delete(e.pointerId);
   if (drag && !drag.moved && e.type==='pointerup'){
     const hit=document.elementFromPoint(e.clientX,e.clientY);
-    const t=hit&&hit.closest('[data-key]'), h=hit&&hit.closest('[data-hs]'), s=hit&&hit.closest('[data-st]'), ap=hit&&hit.closest('[data-ap]'), m=hit&&hit.closest('[data-ms]');
+    const t=hit&&hit.closest('[data-key]'), h=hit&&hit.closest('[data-hs]'), s=hit&&hit.closest('[data-st]'), m=hit&&hit.closest('[data-ms]'), ap=hit&&hit.closest('[data-ap]');
     if (t) selectTrain(t.dataset.key);
     else if (ap) pickAirport(+ap.dataset.ap,true);
     else if (m) selectPlace(PLACE_OF.get('M'+m.dataset.ms),true);
@@ -1377,9 +1490,9 @@ function drawTrains(){
   for (const a of ACTIVE){
     const {tr,st,pos}=a; let el=trainEls.get(tr.key); if (!el){ el=makeTrainEl(tr); trainEls.set(tr.key,el); }
     seen.add(tr.key);
-    const p=pointOf(tr,pos.s), hx=p.tx, hy=p.ty, size=tr.local?zs*0.7:zs;   // commuter trains drawn smaller
+    const p=pointOf(tr,pos.s), hx=p.tx, hy=p.ty, size=tr.sys==='M'?(pxPerUnit<3.6?0.42:pxPerUnit<7?0.6:0.8):tr.local?zs*0.7:zs;   // commuter trains drawn smaller, metro trains smaller still
     // both railways run on the left, the metros on the right; 高鐵 sits a little further out so it clears 臺鐵 where they share a corridor
-    const off=(tr.sys==='M'?-1:1)*((tr.sys==='H'?4:3)*k+4.5*size*k), x=p.x+hy*off, y=p.y-hx*off;
+    const off=(tr.sys==='M'?-1:1)*((tr.sys==='H'?4:tr.sys==='M'?2.2:3)*k+4.5*size*k), x=p.x+hy*off, y=p.y-hx*off;
     const ang=Math.atan2(hy,hx)*180/Math.PI, sel=state.sel===tr.key;
     // ~190 trains at the evening peak: touch the DOM only when something visible changed
     const tf=`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${ang.toFixed(1)}) scale(${(k*size*(sel?1.35:1)).toFixed(4)})`;
@@ -1402,7 +1515,7 @@ function drawSelRoute(){
   stEls.forEach(g=>g.classList.remove('on')); hsEls.forEach(g=>g.classList.remove('on')); msEls.forEach(g=>g.classList.remove('on'));
   if (!tr){ r.setAttribute('d',''); return; }
   r.style.setProperty('--sel-c', tr.sys==='H'?'var(--hsr)':tr.sys==='M'?`var(--k-${tr.g})`:'var(--accent)');
-  if (tr.sys==='M'){ r.setAttribute('d',mLineD(tr.line,MS[tr.from].k,MS[tr.to].k)); tr.stops.forEach(s=>msEls[s.st].classList.add('on')); }
+  if (tr.sys==='M'){ r.setAttribute('d',mLineD(tr.path,tr.stops[0].k,tr.stops[tr.stops.length-1].k)); tr.stops.forEach(s=>msEls[s.st].classList.add('on')); }
   else if (tr.sys==='H'){ r.setAttribute('d',hsrPath(tr.from,tr.to)); tr.stops.forEach(s=>hsEls[s.st].classList.add('on')); }
   else { r.setAttribute('d','M'+tr.nodes.map(i=>ST[i].x.toFixed(1)+','+ST[i].y.toFixed(1)).join('L')); tr.stops.forEach(s=>stEls[s.st].classList.add('on')); }
 }
@@ -1511,12 +1624,13 @@ function renderSummary(){
   const fam={自強:0,莒光:0,區間快:0,區間:0,普快:0};
   for (const t of tAll){ const c=t.cls; fam[c.startsWith('110')?'自強':c.startsWith('111')?'莒光':c==='1132'?'區間快':c.startsWith('113')?'區間':'普快']++; }
   $('tSub').textContent=Object.entries(fam).filter(([,n])=>n).map(([k,n])=>`${k} ${n}`).join(' · ');
-  const mAll=metroDay(i), mN=ML.map(l=>mAll.filter(t=>t.line===l).length);
+  const mAll=metroDay(i);
   $('mTotal').textContent=mAll.length; $('mTT').textContent=`週${WK[wkOf(i)]}班表`;
-  $('mSub').textContent=`機捷 ${mN[0]} · 高捷紅線 ${mN[1]} · 橘線 ${mN[2]}`;
+  $('mLines').textContent=ML.length; $('mStations').textContent=new Set(MS.map(s=>PLACE_OF.get('M'+s.i))).size;
+  $('mSys').innerHTML=M_SYS.map(([op,name])=>`<span><b>${name}</b>${mAll.filter(t=>t.line.sys.op===op).length} 班 · 運行 <i id="mRun-${op}">0</i></span>`).join('');
   const fl=flightsOn(i);
   $('aTotal').textContent=fl.length; $('aTT').textContent=fl.length?'2026/27 冬季班表':'不在班表期間';
-  $('aSub').textContent=AP.map((a,k)=>`${a.name.replace('機場','')} ${fl.filter(f=>f.ap===k).length}`).join(' · ');
+  $('aSys').innerHTML=AP.map((a,k)=>`<span><b>${a.name}</b>${fl.filter(f=>f.ap===k).length} 班</span>`).join('');
   const list=shown(i); state.dayFirst=list.length?Math.min(...list.map(t=>t.start)):300;
   const {days,nT}=renderWeek(); const curve=renderDayChart();
   // notes: how each railway's timetable changes with the day
@@ -1538,7 +1652,7 @@ function renderSummary(){
   notes.push(`<b>臺鐵</b>全車種依每日公告時刻表（${md(0)}–${md(NDAYS-1)}），本週以週${WK[nT.indexOf(tMax)]}最多（${tMax} 班）、週${WK[nT.indexOf(tMin)]}最少（${tMin} 班）。`);
   if (days.some(d=>proxy(d)!==d)) notes.push(`<span class="w">斜線長條的日期不在臺鐵已公告範圍，暫以最近一個同星期日期的班表推算。</span>`);
   const pk=curve.reduce((a,b)=>b[2]>a[2]?b:a);
-  notes.push(`<b>捷運</b>依各站時刻表重建逐班列車：機場捷運分平日、假日，高雄捷運分週一至四、週五、週六、週日四種班表（${MD.updated} 更新）。`);
+  notes.push(`<b>捷運</b>依交通部 TDX 的各站時刻表重建逐班列車（${MD.updated} 更新），平日與假日班表不同，淡海、安坑與高雄環狀輕軌也在其中；${ML.filter(l=>l.est).map(l=>l.name).join('、')}沒有公開時刻表，班次依官方班距推估，各站首末班車對齊官方公告；三鶯線假日依官方約 8 分鐘班距推估。其餘路線已逐站與官網時刻表核對，淡海輕軌與環狀線改用新北捷運官網時刻。`);
   notes.push(`<b>航班</b>為長榮、華航、星宇自桃園、松山、臺中、高雄出發的班次（含立榮、華信與共掛），到機場的交通請用下方「搭機接駁」。`);
   const pkM=M_GROUPS.reduce((a,[g])=>a+pk[1][g],0);
   if (pk[2]) notes.push(`依圖例顯示的列車，最多同時有 <b>${pk[2]}</b> 列在線（約 ${fmt(pk[0])}，高鐵 ${pk[1].hsr}、臺鐵 ${pk[2]-pk[1].hsr-pkM}、捷運 ${pkM}）。`);
@@ -1548,14 +1662,17 @@ function renderSummary(){
 /* ── legend filter ─────────────────────────────── */
 const lgRow=([g,name,sub])=>`<button class="row k-${g}" data-k="${g}" aria-pressed="true"><span class="sw"></span><span class="nm">${name.replace('推拉式自強','推拉式<i>自強</i>')}</span><small>${sub}</small><b id="lg-${g}">0</b></button>`;
 $('lgH').innerHTML=lgRow(GROUPS[0]);
-$('lgM').innerHTML=M_GROUPS.map(lgRow).join('');
+$('lgM').innerHTML=M_SYS.map(([op,name])=>`<div class="lg-grp"><div class="lg-sys">${name}</div><div class="lg-rows">${M_GROUPS.filter(([g])=>M_KINDS[g].sys===op).map(lgRow).join('')}</div></div>`).join('');
 $('lgKinds').innerHTML=TRA_GROUPS.map((g,j)=>(j&&!g[3]&&TRA_GROUPS[j-1][3]?'<div class="lg-sep"></div>':'')+lgRow(g)).join('');
 // the legend folds to swatches and counts; it starts folded when the map is short
 function foldLegend(min){ $('legend').classList.toggle('min',min); $('lgTog').setAttribute('aria-expanded',!min); }
 $('lgTog').onclick=()=>foldLegend(!$('legend').classList.contains('min'));
 function renderLegend(){
   document.querySelectorAll('.legend [data-k]').forEach(b=>{ const on=state.show.has(b.dataset.k); b.setAttribute('aria-pressed',on); b.title=`在地圖與列表${on?'隱藏':'顯示'}${b.children[1].textContent}`; });
-  svg.classList.toggle('no-hsr',!state.show.has('hsr')); svg.classList.toggle('no-tra',!TRA_GROUPS.some(([g])=>state.show.has(g))); svg.classList.toggle('no-metro',!M_GROUPS.some(([g])=>state.show.has(g)));
+  svg.classList.toggle('no-hsr',!state.show.has('hsr')); svg.classList.toggle('no-tra',!TRA_GROUPS.some(([g])=>state.show.has(g)));
+  // a line switched off fades with its stations
+  document.querySelectorAll('#mlines [data-ml]').forEach(p=>p.style.opacity=mShown(ML[+p.dataset.ml])?'':'.25');
+  msEls.forEach((g,k)=>g.style.opacity=mShown(ML[MS[k].line])?'':'.3');
 }
 function toggleKind(g){
   if (state.show.has(g)) state.show.delete(g); else state.show.add(g);
@@ -1583,7 +1700,7 @@ function renderRunning(){
     if (!list.length) pane.innerHTML=`<div class="empty">此刻沒有${state.show.size?'所選列車':'列車'}運行（${md(state.di)} ${fmt(state.min)}）。<button class="btn" data-jump="480">看 08:00</button></div>`;
     else pane.innerHTML=(hs.length?`<div class="runhead"><span>台灣高鐵 ${hs.length} 列</span><span>南下 ${n('S')} · 北上 ${n('N')}</span></div><ul class="runlist">${hs.map(row).join('')}</ul>`:'')
       +(ts.length?`<div class="runhead"><span>臺鐵 ${ts.length} 列</span><span>順行 ${n('cw')} · 逆行 ${n('ccw')}</span></div><ul class="runlist">${ts.map(row).join('')}</ul>`:'')
-      +(ms.length?`<div class="runhead"><span>捷運 ${ms.length} 列</span><span>${ML.map(l=>`${l.id==='A'?'機捷':l.id==='R'?'高捷紅線':'橘線'} ${ms.filter(a=>a.tr.line===l).length}`).join(' · ')}</span></div><ul class="runlist">${ms.map(row).join('')}</ul>`:'');
+      +(ms.length?`<div class="runhead"><span>捷運 ${ms.length} 列</span><span>${M_SYS.map(([op,,short])=>[short,ms.filter(a=>a.tr.line.sys.op===op).length]).filter(x=>x[1]).map(x=>x.join(' ')).join(' · ')}</span></div><ul class="runlist">${ms.map(row).join('')}</ul>`:'');
     pane.querySelectorAll('.runrow').forEach(b=>runRows.set(b.dataset.pick,{ss:b.querySelector('[data-ss]'),nl:b.querySelector('[data-nl]'),nt:b.querySelector('[data-nt]'),pg:b.querySelector('.pg i')}));
   }
   // rows stay put while the set of trains is unchanged; only their text and progress update
@@ -1613,15 +1730,15 @@ function boardHtml(node){
     if (tt>=s.arr && tt<=s.dep){ note=ends?'已到站':orig?'待發':'停靠中'; hot=true; } else if (dt<=5){ note=`${Math.max(1,Math.ceil(dt))} 分後${what}`; hot=true; } else if (dt<60) note=`${Math.ceil(dt)} 分後${what}`; else note='依時刻';
     return `<div class="brow${ends?' ends':''}" data-pick="${tr.key}">${H_?`<span class="ba">${orig?'始發':(s.arrEst?'≈':'')+fmt(s.tA)}</span>`:''}<span class="bt">${ends?'終點':fmt(s.tD)}</span><span class="bn">${tr.no}</span><span class="bd">${ends?`由 ${stName(tr,tr.from)}`:`往 ${toName(tr)}`}<small>${sys==='H'?(tr.tag?tr.tag+'班次 · ':'')+typeLabel(tr):sys==='M'?`${tr.kind.name} · 停靠 ${tr.nStops} 站`:`${tr.kind.name} · ${viaTxt(tr)}`}</small></span><span class="bs${hot?' hot':''}">${note}</span></div>`; };
   const dirs = sys==='H' ? [['S',i===11?'南下 終點到站':'南下 往左營'],['N',i===0?'北上 終點到站':'北上 往南港']]
-    : sys==='M' ? (L=>[['f','往 '+L.ends.f],['b','往 '+L.ends.b]].filter(([d])=>MS[i].k!==(d==='f'?L.stations.length-1:0)))(ML[MS[i].line])
+    : sys==='M' ? (L=>[['f',L.dn.f],['b',L.dn.b]].filter(([d])=>MS[i].dirs.has(d)))(ML[MS[i].line])
     : (h=>[['cw',`順行 · ${h.cw}`],['ccw',`逆行 · ${h.ccw}`]])(dirHint(i));
   const blk=([dir,label])=>{ const l=deps(dir);
     return `<div class="bdir"><h4><span>${label}</span><span>${H_?'到站 · 離站 · 車次 · 往':'開車 · 車次 · 終點'}</span></h4>${l.length?l.map(row).join(''):`<div class="bnone">本日${sys==='M'?'此方向':DIRNAME[dir]}班次已無${sys==='T'?'或不停靠本站':''}</div>`}</div>`; };
   const xf=xferHtml(node);
-  const S_=sys==='H'?HS[i]:sys==='M'?MS[i]:ST[i], name=S_.zh, en=S_.en, sysn=sys==='H'?'高鐵':sys==='M'?ML[MS[i].line].name:'臺鐵';
+  const S_=sys==='H'?HS[i]:sys==='M'?MS[i]:ST[i], name=S_.zh, en=S_.en, sysn=sys==='H'?'高鐵':sys==='M'?ML[MS[i].line].full:'臺鐵';
   return `<div class="board ${sys.toLowerCase()}"><div class="board-head"><div><span class="sysn">${sysn}</span><b>${esc(name)}</b><span class="en">${esc(en)}</span></div><time>${fmt(t)}</time></div>
     ${xf?`<div class="xfer">${xf}</div>`:''}${dirs.map(blk).join('')}
-    <div class="board-foot">${md(state.di)} ${sys==='H'?'高鐵 '+hsrTTLabel(state.di):sys==='M'?`${sysn} 週${WK[wkOf(state.di)]}班表`:'臺鐵'} · ${H_?'到站、離站依高鐵官網時刻，列車位置':''}依時刻表推算，非即時誤點資訊</div></div>`;
+    <div class="board-foot">${md(state.di)} ${sys==='H'?'高鐵 '+hsrTTLabel(state.di):sys==='M'?`${sysn} 週${WK[wkOf(state.di)]}班表`:'臺鐵'} · ${sys==='M'&&ML[MS[i].line].est?'依公告班距推估，非實際發車時刻':H_?'到站、離站依高鐵官網時刻，列車位置依時刻表推算，非即時誤點資訊':'依時刻表推算，非即時誤點資訊'}</div></div>`;
 }
 // an airport's board lists its next departures; a row opens the flight in 搭機接駁
 function flightBoard(x){
@@ -1637,7 +1754,7 @@ function flightBoard(x){
 let boardKey='';
 function renderBoard(){
   const p=PLACES[state.place]; if (+$('stSel').value!==p.id) $('stSel').value=p.id;
-  const nodes=p.nodes.filter(n=>n[0]==='H'?state.show.has('hsr'):n[0]==='T'?TRA_GROUPS.some(([g])=>state.show.has(g)):n[0]==='M'?M_GROUPS.some(([g])=>state.show.has(g)):true);
+  const nodes=p.nodes.filter(n=>n[0]==='H'?state.show.has('hsr'):n[0]==='T'?TRA_GROUPS.some(([g])=>state.show.has(g)):n[0]==='M'?mShown(ML[MS[+n.slice(1)].line]):true);
   const html=(nodes.length?nodes:p.nodes).map(boardHtml).join('');
   if (html!==boardKey){ boardKey=html; $('boards').innerHTML=html; }
 }
@@ -1645,12 +1762,13 @@ $('stSel').onchange=e=>selectPlace(+e.target.value,false);
 document.addEventListener('click',e=>{ const p=e.target.closest('[data-place]'); if (p) selectPlace(+p.dataset.place,false); });
 function selectPlace(id,fromMap){
   state.place=id; const p=PLACES[id];
-  stEls.forEach((g,k)=>g.classList.toggle('sel',p.t===k)); hsEls.forEach((g,k)=>g.classList.toggle('sel',p.h===k)); msEls.forEach((g,k)=>g.classList.toggle('sel',p.m===k));
+  stEls.forEach((g,k)=>g.classList.toggle('sel',p.t===k)); hsEls.forEach((g,k)=>g.classList.toggle('sel',p.h===k)); msEls.forEach((g,k)=>g.classList.toggle('sel',!!p.ms&&p.ms.includes(k)));
   boardKey=''; if (fromMap) setTab('board'); else renderBoard();
 }
 
 /* ════════ journey planner: connection scan over the railways and metros, up to three changes ════════ */
-const QUICK=[['臺中','桃園機場第二航廈'],['花蓮','高雄機場'],['臺南','松山機場'],['內灣','高鐵左營'],['高雄','臺北']];
+const QUICK=[['臺中','桃園機場第二航廈'],['北捷動物園','松山機場'],['花蓮','高雄機場'],['中捷北屯總站','臺中機場'],['新北捷淡水漁人碼頭','桃園機場第一航廈'],['高鐵左營','高捷駁二蓬萊']]
+  .filter(q=>q.every(n=>PLACES.some(p=>p.name===n)));
 $('odQuick').innerHTML=QUICK.map(([a,b])=>`<button data-qa="${placeIdByName(a)}" data-qb="${placeIdByName(b)}">${a} → ${b}</button>`).join('');
 $('odQuick').querySelectorAll('button').forEach(b=>b.onclick=()=>{ state.odA=+b.dataset.qa; state.odB=+b.dataset.qb; renderOD(); });
 $('odA').onchange=e=>{ state.odA=+e.target.value; renderOD(); };
@@ -1858,7 +1976,7 @@ function renderFlyPlan(){
   else msg=(due<0?`航班在凌晨起飛，要搭的是前一晚的車：最晚 <b class="num">${fmt(rows[0].dep)}</b> 從${PLACES[A].name}出發，${fmt(rows[0].arr)} 抵達。`
     :lateOnly?`<span class="w">當天的首班車來不及，以下是前一晚的末班行程，需在機場或附近過夜。</span>`:`最晚搭 <b class="num">${fmt(rows[0].dep)}</b> 從${PLACES[A].name}出發的行程，${fmt(rows[0].arr)} 抵達；以下由晚到早列出 ${rows.length} 個選項${mixed?'，較早的為前一晚的班次':''}。`)+' 轉乘與步行時間為估計，未含誤點。';
   const note=[tpe?(f.kind==='CS'?'共掛航班由他航執飛，航廈以實際執飛的航空公司為準。':f.air==='CI'?'華航在桃園分屬兩個航廈（美洲、大洋洲與日本航線多在第二航廈），此處為推定，請以機票或機場公告為準。':`${AIRLINE[f.air==='BR'?'BR':'JX']}在桃園機場使用${XN[guess].name.slice(-4)}。`)+'兩航廈間搭機場捷運一站約 2 分鐘。':'',
-    f.o==='TSA'?'松山機場以台北捷運文湖線連接，從台北車站約 28 分鐘（估計，未納入捷運時刻）。':'', f.o==='RMQ'?'臺中機場以市區公車連接高鐵台中站、沙鹿與臺中車站，時間為估計，班次較少，請另查公車時刻。':'',
+    f.o==='TSA'?'松山機場與台北捷運文湖線松山機場站相連。':'', f.o==='RMQ'?'臺中機場以市區公車連接高鐵台中站、沙鹿與臺中車站，時間為估計，班次較少，請另查公車時刻。':'',
     f.o==='KHH'?'高雄機場與高雄捷運紅線 R4 站相連。':''].filter(Boolean).join('');
   box.innerHTML=`<div class="flyplan">
     <div class="flyhead"><span class="fno ${airCls(f)}">${f.no}</span><div class="grow"><h3>${AP[f.ap].name.replace('機場','')} ${f.o} → ${esc(f.city)} ${f.d}</h3><p>${airlineName(f)} · ${dateLabel(state.di)} <b>${f.dep}</b> 起飛 · 當地 ${arrTxt} 抵達${esc(f.dn[1])}</p></div><a class="btn" href="air.html#flight=${f.no}">航班地圖 ↗</a></div>
@@ -1889,8 +2007,8 @@ addEventListener('hashchange',()=>{ bootFromHash(); flyKey=''; flyPlanKey=''; se
 /* ════════ timetables ════════ */
 const segPick=(id,cb)=>$(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{ $(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b)); cb(b.dataset); renderTimetable(); });
 segPick('ttSys',d=>{ state.ttSys=d.s; $('ttBarH').hidden=d.s!=='H'; $('ttBarT').hidden=d.s!=='T'; $('ttBarM').hidden=d.s!=='M'; $('ttQ').hidden=d.s==='M'; });
-$('ttLineM').innerHTML=ML.map(l=>`<option value="${l.i}">${l.name}</option>`).join('');
-const syncDirM=()=>$('ttDirM').querySelectorAll('button').forEach(b=>b.textContent='往 '+ML[state.ttLineM].ends[b.dataset.d]);
+$('ttLineM').innerHTML=M_SYS.map(([op,name])=>`<optgroup label="${name}">${ML.filter(l=>l.sys.op===op).map(l=>`<option value="${l.i}">${l.name}</option>`).join('')}</optgroup>`).join('');
+const syncDirM=()=>$('ttDirM').querySelectorAll('button').forEach(b=>b.textContent=ML[state.ttLineM].dn[b.dataset.d].slice(0,ML[state.ttLineM].paths[0].loop?3:99));
 $('ttLineM').onchange=e=>{ state.ttLineM=+e.target.value; syncDirM(); renderTimetable(); };
 segPick('ttDirM',d=>state.ttDirM=d.d); syncDirM();
 segPick('ttDirH',d=>state.ttDirH=d.d);
@@ -1922,7 +2040,7 @@ function renderTimetable(){
     t.className='tt';
     t.innerHTML=`<thead><tr><th>車種</th><th>起站 開</th><th>迄站 到</th><th>停站</th><th>行車</th></tr></thead><tbody>`+
       rows.map(tr=>`<tr data-row="${tr.key}" data-pick="${tr.key}"><td><span class="tno k-${tr.g}">${tr.no}</span></td><td><span class="num" style="font-size:16px;font-weight:600">${fmt(tr.first)}</span> <small>${MS[tr.from].zh}</small></td><td><span class="num" style="font-size:16px;font-weight:600">${fmt(tr.last)}</span> <small>${MS[tr.to].zh}</small></td><td><small>${tr.nStops} 站</small></td><td><small>${durTxt(tr.last-tr.first)}</small></td></tr>`).join('')+'</tbody>';
-    $('ttCount').textContent=`${L.name} ${dateLabel(state.di)} 往${L.ends[state.ttDirM]} 共 ${rows.length} 班 · 依各站時刻表重建 · 綠底為運行中`;
+    $('ttCount').textContent=`${L.full} ${dateLabel(state.di)} ${L.dn[state.ttDirM].replace('往 ','往')} 共 ${rows.length} 班 · ${L.est?'本線沒有公開時刻表，班次依班距推估，首末班對齊官方':'依各站時刻表重建'} · 綠底為運行中`;
   } else {
     const rows=shown(state.di).filter(tr=>tr.sys==='T'&&(state.ttDirT==='all'||tr.dir===state.ttDirT)&&(state.ttCat==='all'||tr.cat===state.ttCat)&&(!q||tr.no.includes(q))).sort((a,b)=>a.first-b.first);
     t.className='tt';
@@ -2027,9 +2145,9 @@ function renderDetail(){
       items.push(`<li class="${w==='here'?'now':w}"><span class="t ta"${r.arrEst?' title="高鐵官網已查不到這天的到站時間，依停站 1 分鐘估計"':''}>${j===0?'—':(r.arrEst?'≈':'')+fmt(r.tA)}</span><span class="t td">${last?'—':fmt(r.tD)}</span><span class="pin"><i></i></span><span class="nm">${HS[r.st].zh}${chips}</span><span class="stt">${sttOf(w,last)}</span></li>`);
     });
   } else if (isM){
-    const chipOf=c=>c.to[0]==='H'?'<em class="chip xh">轉高鐵</em>':c.to[0]==='T'?'<em class="chip x">轉臺鐵</em>':c.to[0]==='X'?'<em class="chip nx">✈ 航廈</em>':`<em class="chip">轉${ML[MS[+c.to.slice(1)].line].name.slice(-2)}</em>`;
+    const chipOf=c=>c.to[0]==='H'?'<em class="chip xh">轉高鐵</em>':c.to[0]==='T'?'<em class="chip x">轉臺鐵</em>':c.to[0]==='X'?'<em class="chip nx">✈ 航廈</em>':`<em class="chip">轉${ML[MS[+c.to.slice(1)].line].tag}</em>`;
     tr.stops.forEach((s,j)=>{
-      if (j>0){ const n=Math.abs(MS[s.st].k-MS[tr.stops[j-1].st].k)-1; if (n>0){ const w=where(j); items.push(`<li class="pass ${w==='done'||w==='here'?'done':''}"><span class="t"></span><span class="pin"><i></i></span><span class="nm">通過 ${n} 站</span><span></span></li>`); } }
+      if (j>0){ const n=Math.abs(s.k-tr.stops[j-1].k)-1; if (n>0){ const w=where(j); items.push(`<li class="pass ${w==='done'||w==='here'?'done':''}"><span class="t"></span><span class="pin"><i></i></span><span class="nm">通過 ${n} 站</span><span></span></li>`); } }
       const w=where(j), last=j===tr.stops.length-1;
       const chips=(j===0?'<em class="chip">始發</em>':'')+(last?'<em class="chip">終點</em>':'')+(w==='next'?'<em class="chip nx">下一站</em>':'')+[...new Set((CONN.get('M'+s.st)||[]).map(chipOf))].join('');
       items.push(`<li class="${w==='here'?'now':w}"><span class="t">${fmt(s.tD)}</span><span class="pin"><i></i></span><span class="nm">${MS[s.st].zh}${chips}</span><span class="stt">${sttOf(w,last)}</span></li>`);
@@ -2050,7 +2168,7 @@ function renderDetail(){
     : isM ? `<div class="dayrow"><span>行駛日</span><span class="dd">${WK.map((w,k)=>`<i class="${tr.days>>k&1?'on':''}${k===wkOf(state.di)?' cur':''}">${w}</i>`).join('')}</span><span>${mDays(tr)}</span></div>`
     : `<div class="chips">${carChips(tr)}</div><div class="cal">${calendar(tr,proxy(state.di))}<p><b>${runDaysT(tr)||'指定日期行駛'}</b><br>公告期間 ${md(0)}–${md(NDAYS-1)} 共 ${NDAYS} 天，本班表行駛 ${[...tr.days].filter(c=>c==='1').length} 天。方格一欄為一週（日至六），框線為所選日期。</p></div>`;
   const fleet = H_ ? 'N700ST 為台灣高鐵新世代列車，以日本 N700S 為基礎，由日立東芝聯盟製造，共購置 12 組。首組 2026 年 7 月出廠，預計 2027 年 7 月 1 日投入營運；本系統以 N700ST 呈現所有高鐵車次。'
-    : isM ? `${tr.kind.fleet}捷運列車沒有公開的車次編號，本班次由各站時刻表重建，停站時刻以分鐘計。`
+    : isM ? tr.kind.fleet+(tr.est?'本線沒有公開的逐班時刻，這個班次是依公告班距與站間行車時間推估的，各站首末班車已對齊官方公告，其餘發車時刻會有出入。':'捷運列車沒有公開的車次編號，本班次由各站時刻表重建，停站時刻以分鐘計。')
     : `${tr.kind.fleet}臺鐵備註：${esc(tr.note)}`;
   const html=`<div class="detail-head"><span class="tno k-${tr.g}">${tr.no}</span><div class="grow"><h3>${stName(tr,tr.from)} → ${toName(tr)}</h3><p>${meta}</p></div>
     <div class="detail-actions">${pos?'<button class="btn" id="dLocate">定位</button>':''}<button class="btn icon" id="dClose" aria-label="關閉">✕</button></div></div>
@@ -2077,6 +2195,7 @@ function renderPanels(){
   for (const [g] of GROUPS) $('lg-'+g).textContent=ALL.reduce((n,a)=>n+(a.tr.g===g),0);
   const nH=ALL.filter(a=>a.tr.sys==='H').length, nM=ALL.filter(a=>a.tr.sys==='M').length;
   $('hRun').textContent=nH; $('tRun').textContent=ALL.length-nH-nM; $('mRun').textContent=nM; $('tabRunN').textContent=ACTIVE.length;
+  for (const [op] of M_SYS){ const e=$('mRun-'+op); if (e) e.textContent=ALL.reduce((n,a)=>n+(a.tr.sys==='M'&&a.tr.line.sys.op===op),0); }
   $('aNext').textContent=flightsOn(state.di).filter(f=>f.depM>=state.min&&f.depM<state.min+180).length+flightsOn(state.di+1).filter(f=>f.depM+1440>=state.min&&f.depM+1440<state.min+180).length;
   const off=!ACTIVE.length; $('offhours').hidden=!off;
   if (off){ const list=shown(state.di), first=list.length?Math.min(...list.map(t=>t.first)):0, last=list.length?Math.max(...list.map(t=>t.last)):0;
@@ -2093,7 +2212,7 @@ function onDayChange(){
 }
 
 /* ── boot ─────────────────────────────── */
-syncLive(); renderDayBtns(); measure(); vb=fitBox(REGIONS.all()); applyVB(); renderLegend(); foldLegend(mapRect.height<700||mapRect.width<880); onDayChange();
+syncLive(); renderDayBtns(); placeLegend(); measure(); vb=fitBox(REGIONS[state.region]()); applyVB(); renderLegend(); onDayChange();
 drawTrains(); selectPlace(state.place,false); bootFromHash(); setTab('fly');
 let last=performance.now(), lastPanel=last;
 function frame(now){

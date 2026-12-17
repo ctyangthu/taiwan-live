@@ -5,7 +5,8 @@
 Run this after either of them changes (both must sit next to this project). It copies
   air-live   the three timetables, airports, world map, audit notes → data/air/
              its page → src/air.html, its timetable parser → tools/air_schedule.py
-  rail-live  the 高鐵 timetables, 臺鐵 stations and trains, the Taiwan map → data/
+  rail-live  the 高鐵 timetables, 臺鐵 stations and trains, the five metro systems and light rails
+             (metro.json, checked against the operators' timetables in rail-live/metro-live), the Taiwan map → data/
 src/app.html is this project's own page: it started from rail-live's and is not overwritten,
 so a change to rail-live's page has to be ported by hand.
 """
@@ -25,6 +26,5 @@ print("air-live copied")
 
 for old in list((ROOT / "data").glob("thsr-*.json")): old.unlink()
 for p in sorted((RAIL / "data").glob("*.json")):
-    if p.name == "metro.json": continue    # this project keeps its own 機捷 + 高捷 data in an older format (tools/build_metro.py)
     shutil.copy(p, ROOT / "data" / p.name)
 print("rail-live copied")

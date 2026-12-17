@@ -2,7 +2,7 @@
 
     python3 tools/build.py
 
-dist/index.html     ground transport and airport access: 高鐵, 臺鐵, 機場捷運, 高雄捷運, departing flights
+dist/index.html     ground transport and airport access: 高鐵, 臺鐵, the five metro systems and light rails, departing flights
 dist/air.html       the flight map of air-live, with links back to the ground page
 dist/artifact.html  index.html's body only, for hosts that add their own document skeleton
 """
@@ -44,7 +44,7 @@ audit = load(DATA / "air" / "audit-notes.json")
 missing = {c for s in segs for c in (s["o"], s["d"])} - set(airports["airports"])
 assert not missing, f"airports missing from data/air/airports.json: {sorted(missing)}"
 
-# ── ground page: the two railways, the two metros, and the flights leaving Taiwan ──
+# ── ground page: the two railways, the metros and light rails, and the flights leaving Taiwan ──
 regular = sorted(DATA.glob("thsr-timetable-*.json"))[-1]
 reg_from = regular.stem.removeprefix("thsr-timetable-")
 hsr = {"regular": {"name": f"{int(reg_from[:4])}/{int(reg_from[5:7])}/{int(reg_from[8:])} 起適用時刻表", "from": reg_from, "trains": load(regular)},
@@ -135,7 +135,7 @@ air_body = fill(a, {"__FLIGHTS_JSON__": {"season": "NW26", "valid": list(air_sch
 
 dist = ROOT / "dist"
 dist.mkdir(exist_ok=True)
-(dist / "index.html").write_text(page(body, "台灣交通動態系統：長榮、華航、星宇的航班，加上高鐵、臺鐵、桃園機場捷運與高雄捷運。選一個航班，依「起飛前 2 小時到機場」找出來得及的車次；同一張台灣地圖上推算各列車的位置。非官方展示。"), encoding="utf-8")
+(dist / "index.html").write_text(page(body, "台灣交通動態系統：長榮、華航、星宇的航班，加上高鐵、臺鐵，以及台北、新北、桃園機場、臺中、高雄捷運與淡海、安坑、高雄環狀輕軌。選一個航班，依「起飛前 2 小時到機場」找出來得及的車次；同一張台灣地圖上推算各列車的位置。非官方展示。"), encoding="utf-8")
 (dist / "artifact.html").write_text(body, encoding="utf-8")
 (dist / "air.html").write_text(page(air_body, "長榮、華航、星宇三家航空的國際線航班動態：依 2026/27 冬季班表在世界地圖上推算各航班位置。台灣交通動態系統的航班地圖。非官方展示。"), encoding="utf-8")
 kb = lambda t: f"{len(t.encode('utf-8')) / 1024:.0f} KB"
