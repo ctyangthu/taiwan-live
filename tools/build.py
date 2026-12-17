@@ -106,7 +106,7 @@ out = [{k: s[k] for k in keep if k in s} for s in segs if s["o"] in TW]
 air = {"season": "NW26", "valid": list(air_schedule.SEASON), "updated": audit["checked"],
        "airports": {c: airports["airports"][c][:5] for c in sorted({s["d"] for s in out})}, "segs": out}
 body = fill((ROOT / "src" / "app.html").read_text(encoding="utf-8"),
-            {"__HSR_JSON__": hsr, "__TRA_JSON__": tra, "__MAP_JSON__": load(DATA / "map.json"), "__METRO_JSON__": metro, "__AIR_JSON__": air})
+            {"__HSR_JSON__": hsr, "__TRA_JSON__": tra, "__MAP_JSON__": load(DATA / "map.json"), "__METRO_JSON__": metro, "__AIR_JSON__": air, "__BUS_JSON__": load(DATA / "rmq-bus.json")})
 
 # ── flight map: air-live's page plus the way back ──
 NAV_CSS = """

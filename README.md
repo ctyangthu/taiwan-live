@@ -27,11 +27,19 @@
 | 桃園（第一、第二航廈） | 機場捷運 A12、A13 站，步行約 5 分 | 逐班時刻（直達車、普通車） |
 | 高雄（小港） | 高雄捷運紅線 R4 站，步行約 6 分 | 逐班時刻 |
 | 松山 | 台北捷運文湖線 BR13 松山機場站，步行約 4 分 | 文湖線依官方班距推估的班次 |
-| 臺中（清泉崗） | 市區公車：高鐵台中約 55 分、沙鹿約 25 分、臺中車站約 65 分 | **估計值**，公車班次較少，請另查時刻 |
+| 臺中（清泉崗） | 臺中市公車（156、302、333、500 延區、555、123、162、182–186、237–239、97、679、91 延等）連接高鐵台中、臺中車站、中捷市政府／文心中清／文華高中、潭子、豐原、沙鹿、大甲等站 | 起站發車為 TDX 官方時刻，其他各站為推算的「約」時間 |
 
 捷運、輕軌與雙鐵的轉乘點（台北車站、板橋、南港、高鐵桃園、高鐵臺中、左營、高雄車站等）以及各捷運路線之間的轉乘，都與 rail-live 相同。
 
 桃園機場的航廈是推定的：長榮、立榮在第二航廈，星宇在第一航廈；華航依航線分屬兩個航廈（美洲、大洋洲與日本航線先假設在第二航廈），共掛航班以實際執飛的航空公司為準。畫面上可以自行切換航廈，請以機票或機場公告為準。
+
+## 臺中機場公車
+
+`data/rmq-bus.json` 由 `tools/build_rmq_bus.py` 從 [taichung-bus-live](https://github.com/ctyangthu/taichung-bus-live) 的資料整理（`tools/sync.py` 會執行）：取出停靠臺中國際機場的每條路線方向，只留下機場站與離臺鐵車站、高鐵台中站或臺中捷運車站 350 公尺內的站（同一車站只留最近的一站），步行時間以每分鐘約 70 公尺加 2 分估計。
+
+- 發車時刻是交通部 TDX 的臺中市公車班表（平日、週六日），只有起站有官方時刻；其他各站的到站時間由 taichung-bus-live 依站間距離推算，再以 TDX 官方預估到站校正，畫面上標示「約」。
+- 只公布班距的路線方向依最長班距推估班次，標示「依班距推估」；既沒有班表也沒有班距的方向不列入（例如 500 往機場方向目前 TDX 沒有資料），不自行補班次。
+- 國定假日、路況與塞車不在計算內。
 
 ## 捷運資料
 
@@ -48,8 +56,8 @@
 ## 限制
 
 - 列車與航班都依表定時刻推算，不含誤點、取消等即時資訊。
-- 轉乘的步行與等候時間為估計值；松山與臺中機場的接駁是固定的估計時間。
-- 未納入客運（國光、統聯等機場巴士）、市區公車、貓空纜車與計程車。
+- 轉乘的步行與等候時間為估計值；臺中機場公車除起站外的到站時間是推算值。
+- 未納入客運（國光、統聯等機場巴士）、臺中機場以外的市區公車、貓空纜車與計程車。
 - 航班只有長榮、華航、星宇三家（含立榮、華信與共掛），班表為 2026/27 冬季（2026/10/25–2027/3/27）；其他航空公司的航班查不到。
 - 「提早 2 小時」是一般建議，旺季、需要托運或退稅時請再提早。
 - 其餘限制與兩個來源系統相同。本系統為非官方展示，實際行車與航班以各公司公告為準。
@@ -61,7 +69,8 @@ src/app.html              地面交通頁（由 rail-live 的頁面擴充而來�
 src/air.html              航班地圖頁（tools/sync.py 從 air-live 複製，建置時加上導覽與連結）
 data/                     高鐵、臺鐵、捷運與輕軌資料、台灣地圖（從 rail-live 複製）
 data/air/                 三家航空班表、機場、世界地圖、查核紀錄（從 air-live 複製）
-tools/sync.py             從 air-live、rail-live 複製資料
+tools/sync.py             從 air-live、rail-live 複製資料，並整理臺中機場公車
+tools/build_rmq_bus.py    從 taichung-bus-live 取出停靠臺中機場的公車 → data/rmq-bus.json
 tools/build.py            組出 dist/index.html、dist/air.html
 tools/*tra*, *thsr*       與 rail-live 相同的臺鐵、高鐵資料工具
 ```
@@ -72,7 +81,7 @@ tools/*tra*, *thsr*       與 rail-live 相同的臺鐵、高鐵資料工具
 python3 tools/build.py
 ```
 
-來源系統有更新時先同步（air-live、rail-live 要放在這個專案的上一層目錄）：
+來源系統有更新時先同步（air-live、rail-live、taichung-bus-live 要放在這個專案的上一層目錄）：
 
 ```bash
 python3 tools/sync.py
@@ -85,4 +94,5 @@ python3 tools/sync.py
 - 航班：[air-live](https://github.com/ctyangthu/air-live)（長榮、華航、星宇官網時刻表與機場公告）。
 - 高鐵、臺鐵：[rail-live](https://github.com/ctyangthu/rail-live)（台灣高鐵時刻表、臺鐵公司開放資料）。
 - 捷運與輕軌：[rail-live](https://github.com/ctyangthu/rail-live)（交通部 TDX 運輸資料流通服務，2026/12/15 與台北捷運、新北捷運、桃園捷運、臺中捷運、高雄捷運官網時刻表核對；方法與工具見 [metro-live](https://github.com/ctyangthu/metro-live)）。
+- 臺中機場公車：[taichung-bus-live](https://github.com/ctyangthu/taichung-bus-live)（交通部 TDX 臺中市公車路線、站序與班表）。
 - 地圖：[taiwan-atlas](https://github.com/dkaoster/taiwan-atlas)（原始資料為內政部國土測繪中心開放資料）、[world-atlas](https://github.com/topojson/world-atlas)（Natural Earth）。

@@ -494,6 +494,9 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax
 .sitenav a{padding:4px 11px;border-radius:7px;font-size:13px;font-weight:500;color:var(--muted);text-decoration:none;white-space:nowrap}
 .sitenav a:hover{color:var(--ink)}
 .sitenav a[aria-current]{background:var(--ink);color:var(--surface);font-weight:700}
+:root{--k-bus:#0E7C66} @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--k-bus:#4CC9A8} } :root[data-theme="dark"]{--k-bus:#4CC9A8}
+.k-bus{--k:var(--k-bus)}
+.leg.bus{cursor:default}
 .mcase{fill:none;stroke:var(--track-casing);stroke-width:5.4;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .mline{fill:none;stroke:var(--k);stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 #map #mlines,#map #mstations{transition:opacity .2s}
@@ -778,7 +781,7 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax
       </section>
 
       <p class="foot">
-        資料來源：航班為<a href="air.html">航班世界地圖</a>所用的長榮、華航、星宇 2026/27 冬季班表（各航空公司官網時刻表與機場公告）；台北捷運、新北捷運（環狀線、三鶯線、淡海輕軌、安坑輕軌）、桃園機場捷運、臺中捷運與高雄捷運（含高雄環狀輕軌）為交通部 <a href="https://tdx.transportdata.tw/" target="_blank" rel="noopener">TDX 運輸資料流通服務</a>的開放資料：有各站時刻表的路線，本系統據以重建逐班列車，並於 2026/12/15 逐站與各公司官網時刻表核對（台北捷運各站時刻表 PDF、桃園捷運與高雄捷運各站時刻表、新北捷運淡海輕軌與環狀線各站時刻表）。淡海輕軌與環狀線因 TDX 班表有誤，改用新北捷運官網時刻。文湖線與臺中捷運綠線沒有公開時刻表，班次依官方班距推估，各站首末班車與全程行車時間對齊官方公告；三鶯線假日依官方公告約 8 分鐘班距推估。台灣高鐵〈2026/2/2 起適用時刻表〉、各期疏運時刻表（<a href="https://www.thsrc.com.tw/ArticleContent/a3b630bb-1066-4352-a1ef-58c7b4e8ef7c" target="_blank" rel="noopener">thsrc.com.tw</a>）、〈11/27 紅眼班次〉公告（<a href="https://www.thsrc.com.tw/ArticleContent/25425adb-288e-4a11-95ea-71e45184c4be" target="_blank" rel="noopener">thsrc.com.tw</a>）與〈11/6–12/20 週末短期增班〉附表（<a href="https://www.thsrc.com.tw/ArticleContent/eede9f9f-f46a-4235-8120-02676587ed79" target="_blank" rel="noopener">thsrc.com.tw</a>），各站到站時刻依高鐵官網時刻查詢逐班核對；臺鐵公司開放資料〈鐵路時刻表 JSON〉（<a href="https://ods.railway.gov.tw/tra-ods-web/ods/download/dataResource/railway_schedule/JSON/list" target="_blank" rel="noopener">ods.railway.gov.tw</a>）。列車位置皆依表定時刻推算，不含誤點、停駛等即時營運資訊；轉乘的步行與等車時間為估計值，未納入國定假日班表與貓空纜車。本系統為非官方展示，實際行車以各公司公告為準。
+        資料來源：航班為<a href="air.html">航班世界地圖</a>所用的長榮、華航、星宇 2026/27 冬季班表（各航空公司官網時刻表與機場公告）；往返臺中機場的公車為交通部 TDX 臺中市公車班表（起站發車時刻；其他各站時間依官方預估到站校正推算，標示「約」）；台北捷運、新北捷運（環狀線、三鶯線、淡海輕軌、安坑輕軌）、桃園機場捷運、臺中捷運與高雄捷運（含高雄環狀輕軌）為交通部 <a href="https://tdx.transportdata.tw/" target="_blank" rel="noopener">TDX 運輸資料流通服務</a>的開放資料：有各站時刻表的路線，本系統據以重建逐班列車，並於 2026/12/15 逐站與各公司官網時刻表核對（台北捷運各站時刻表 PDF、桃園捷運與高雄捷運各站時刻表、新北捷運淡海輕軌與環狀線各站時刻表）。淡海輕軌與環狀線因 TDX 班表有誤，改用新北捷運官網時刻。文湖線與臺中捷運綠線沒有公開時刻表，班次依官方班距推估，各站首末班車與全程行車時間對齊官方公告；三鶯線假日依官方公告約 8 分鐘班距推估。台灣高鐵〈2026/2/2 起適用時刻表〉、各期疏運時刻表（<a href="https://www.thsrc.com.tw/ArticleContent/a3b630bb-1066-4352-a1ef-58c7b4e8ef7c" target="_blank" rel="noopener">thsrc.com.tw</a>）、〈11/27 紅眼班次〉公告（<a href="https://www.thsrc.com.tw/ArticleContent/25425adb-288e-4a11-95ea-71e45184c4be" target="_blank" rel="noopener">thsrc.com.tw</a>）與〈11/6–12/20 週末短期增班〉附表（<a href="https://www.thsrc.com.tw/ArticleContent/eede9f9f-f46a-4235-8120-02676587ed79" target="_blank" rel="noopener">thsrc.com.tw</a>），各站到站時刻依高鐵官網時刻查詢逐班核對；臺鐵公司開放資料〈鐵路時刻表 JSON〉（<a href="https://ods.railway.gov.tw/tra-ods-web/ods/download/dataResource/railway_schedule/JSON/list" target="_blank" rel="noopener">ods.railway.gov.tw</a>）。列車位置皆依表定時刻推算，不含誤點、停駛等即時營運資訊；轉乘的步行與等車時間為估計值，未納入國定假日班表與貓空纜車。本系統為非官方展示，實際行車以各公司公告為準。
       </p>
     </aside>
   </main>
@@ -789,6 +792,7 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax
 <script id="map-data" type="application/json">__MAP_JSON__</script>
 <script id="metro-data" type="application/json">__METRO_JSON__</script>
 <script id="air-data" type="application/json">__AIR_JSON__</script>
+<script id="bus-data" type="application/json">__BUS_JSON__</script>
 <script>
 (() => {
 'use strict';
@@ -798,6 +802,7 @@ const D = JSON.parse($('tra-data').textContent);
 const MAP = JSON.parse($('map-data').textContent);
 const MD = JSON.parse($('metro-data').textContent);
 const AIR = JSON.parse($('air-data').textContent);
+const BUS = JSON.parse($('bus-data').textContent);
 const SVGNS = 'http://www.w3.org/2000/svg';
 const WD = ['日','一','二','三','四','五','六'];   // Date.getUTCDay() order
 const WK = ['一','二','三','四','五','六','日'];   // Monday first, as in the 高鐵 timetable
@@ -1154,8 +1159,8 @@ const addedLabel = h => h.added.length ? `＋增班 ${h.added.length} 班` : '';
 const hsrTTLabel = i => { const h=hsrDay(i); return h.tt.regular ? `週${WK[h.wd]}班表${addedLabel(h)}` : `${h.tt.name}班表`; };
 
 /* ── train helpers shared by the three systems ─────────────────────────────── */
-const stName = (tr,i) => tr.sys==='H' ? HS[i].zh : tr.sys==='M' ? MS[i].zh : ST[i].zh;
-const sysName = tr => tr.sys==='H' ? '高鐵' : tr.sys==='M' ? tr.line.short : '臺鐵';
+const stName = (tr,i) => tr.sys==='H' ? HS[i].zh : tr.sys==='M' ? MS[i].zh : tr.sys==='B' ? BUS.stops[i][0] : ST[i].zh;
+const sysName = tr => tr.sys==='H' ? '高鐵' : tr.sys==='M' ? tr.line.short : tr.sys==='B' ? '公車' : '臺鐵';
 const dirTxt = tr => tr.sys==='M' ? (tr.path.loop ? tr.line.dn[tr.dir].slice(0,3) : '往'+MS[tr.to].zh) : DIRNAME[tr.dir];
 const toName = tr => stName(tr,tr.to)+(tr.to!==tr.from ? '' : tr.sys==='T' ? '（環島）' : tr.sys==='M' ? `（${tr.line.dn[tr.dir].slice(0,3)}）` : '');
 const kindName = tr => tr.sys==='H' ? '高鐵' : tr.kind.name;
@@ -1206,9 +1211,11 @@ const AP = [{code:'TPE', name:'桃園機場', full:'桃園國際機場', lat:25.
 const XN = [{ap:0,name:'桃園機場第一航廈'},{ap:0,name:'桃園機場第二航廈'},{ap:1,name:'松山機場'},{ap:2,name:'臺中機場'},{ap:3,name:'高雄機場'}];
 // node keys: 'H3' is 高鐵 station 3, 'T10' 臺鐵 station 10, 'M5' 捷運 station 5, 'X1' an airport terminal;
 // the planner numbers them in that order
-const X0 = M0 + MS.length, N_NODES = X0 + XN.length;
-const nid = n => { const i=+n.slice(1); return n[0]==='H' ? i : n[0]==='T' ? H_N+i : n[0]==='M' ? M0+i : X0+i; };
-const nkey = i => i<H_N ? 'H'+i : i<M0 ? 'T'+(i-H_N) : i<X0 ? 'M'+(i-M0) : 'X'+(i-X0);
+// 'B2' is stop 2 of the 臺中機場 city buses (only the airport stops and the stops next to a station)
+const BS = BUS.stops.map(([name,lat,lon,near],i)=>({i,name,lat,lon,near}));
+const X0 = M0 + MS.length, B0 = X0 + XN.length, N_NODES = B0 + BS.length;
+const nid = n => { const i=+n.slice(1); return n[0]==='H' ? i : n[0]==='T' ? H_N+i : n[0]==='M' ? M0+i : n[0]==='X' ? X0+i : B0+i; };
+const nkey = i => i<H_N ? 'H'+i : i<M0 ? 'T'+(i-H_N) : i<X0 ? 'M'+(i-M0) : i<B0 ? 'X'+(i-X0) : 'B'+(i-B0);
 // [高鐵 station, 臺鐵 station, minutes to change incl. walking and waiting, how]; 區間車 between them comes from the timetable
 const LINKS = [[0,'南港',10,'同站轉乘'],[1,'臺北',12,'同站轉乘'],[2,'板橋',10,'同站轉乘'],
   [4,'六家',8,'車站相連'],[5,'豐富',8,'車站相連'],[6,'新烏日',10,'車站相連'],
@@ -1243,12 +1250,23 @@ const XLINKS = [
   [T_('橋頭'),M_('KRTC','R','橋頭火車站'),5,'車站相連'],[T_('岡山'),M_('KRTC','R','岡山車站'),5,'車站相連'],
   [M_('KLRT','C','前鎮之星'),M_('KRTC','R','凱旋'),5,'站外轉乘'],[M_('KLRT','C','愛河之心'),M_('KRTC','R','凹子底'),5,'站外轉乘'],[M_('KLRT','C','凱旋公園'),M_('KRTC','O','苓雅運動園區'),5,'站外轉乘'],
   [T_('鼓山'),M_('KLRT','C','鼓山'),4,'車站相連'],[T_('美術館'),M_('KLRT','C','臺鐵美術館'),4,'車站相連'],[T_('科工館'),M_('KLRT','C','科工館'),4,'車站相連'],
-  // the airports: 桃園 and 高雄 by their metro stations, 松山 by 文湖線; 臺中 has only city buses, not in the data,
-  // so its links are flat estimates that count as a change
+  // the airports: 桃園 and 高雄 by their metro stations, 松山 by 文湖線; 臺中 by city bus (below)
   [M_('TYMC','A','機場第一航廈'),'X0',5,'步行至航廈'],[M_('TYMC','A','機場第二航廈'),'X1',5,'步行至航廈'],
-  [M_('TRTC','BR','松山機場'),'X2',4,'步行至航廈'],[M_('KRTC','R','高雄國際機場'),'X4',6,'步行至航廈'],
-  ['H6','X3',55,'公車接駁'],[T_('沙鹿'),'X3',25,'公車接駁'],[T_('臺中'),'X3',65,'公車接駁']];
+  [M_('TRTC','BR','松山機場'),'X2',4,'步行至航廈'],[M_('KRTC','R','高雄國際機場'),'X4',6,'步行至航廈']];
 for (const [a,b,min,how] of XLINKS) if (a && b) link(a,b,min,how);
+for (const s of BS) for (const x of s.near){ const k=x[0], min=x[x.length-1];
+  const to = k==='X' ? 'X'+x[1] : k==='H' ? 'H'+x[1] : k==='T' ? T_(x[1]) : M_(x[1],x[2],x[3]);
+  if (to) link('B'+s.i, to, min, k==='X' ? '步行至航廈' : '步行至公車站'); }
+/* the city buses to 臺中機場: TDX's first-stop departures (weekdays / Saturday and Sunday); the times at the other
+   stops are computed by taichung-bus-live (running time × a ratio calibrated on TDX's arrival estimates), so they are
+   shown as 約. Runs flagged est come from a route's published headway */
+const busBand = m => { const h=Math.floor(m/60)%24; return Math.max(0,BUS.bands.findIndex(([lo,hi])=>lo<hi ? lo<=h&&h<hi : h>=lo||h<hi)); };
+const B_KIND = {name:'公車', label:'臺中市公車'};
+const TRAINS_B = BUS.trips.map(([ri,t0,mask,est],id)=>{ const R=BUS.routes[ri], off=R.o[busBand(t0)];
+  const stops=R.s.map((st,j)=>({j,st,n:B0+st,tA:t0+off[j],tD:t0+off[j]}));
+  return {sys:'B', key:'B'+id, id, no:R.n, kind:B_KIND, g:'bus', route:R, est:!!est, days:mask, stops, first:t0, last:stops[stops.length-1].tA, from:R.s[0], to:R.s[R.s.length-1]}; });
+const B_BYWD = WK.map((_,d)=>TRAINS_B.filter(t=>t.days>>d&1));
+const busDay = i => B_BYWD[wkOf(i)];
 // a place is what a traveller picks: a metro station (interchange stations of one network are one place),
 // every 高鐵 station and every served 臺鐵 station; 南港・臺北・板橋 are one building for the two railways
 const PLACES=[], PLACE_OF=new Map();
@@ -1271,7 +1289,7 @@ const AP_PLACE = XN.map((x,k)=>addPlace({name:x.name, label:x.name, x:k}).id);
 // station lists: the airports, 高鐵, then 臺鐵 by line, then the metro lines
 const placeOptions = optGroup({label:'機場', ids:AP_PLACE}) + `<optgroup label="高鐵（南港→左營）">${HS.map(h=>{ const p=PLACES[PLACE_OF.get('H'+h.i)]; return `<option value="${p.id}">${esc(p.label)}</option>`; }).join('')}</optgroup>`
   + placeLines.map(optGroup).join('') + mPlaceLines.map(optGroup).join('');
-const nodeName = n => { const i=+n.slice(1); return n[0]==='H' ? '高鐵'+HS[i].zh : n[0]==='M' ? ML[MS[i].line].short+MS[i].zh : n[0]==='X' ? XN[i].name : ST[i].zh; };
+const nodeName = n => { const i=+n.slice(1); return n[0]==='H' ? '高鐵'+HS[i].zh : n[0]==='M' ? ML[MS[i].line].short+MS[i].zh : n[0]==='X' ? XN[i].name : n[0]==='B' ? '公車'+BS[i].name : ST[i].zh; };
 const placeIdByName = n => Math.max(0,PLACES.findIndex(p=>p.name===n));
 
 /* ── clock / simulation state ─────────────────────────────── */
@@ -1713,7 +1731,7 @@ document.addEventListener('click',e=>{ const p=e.target.closest('[data-pick]'); 
 
 /* ════════ station boards ════════ */
 ['stSel','odA','odB'].forEach(id=>$(id).innerHTML=placeOptions);
-const xferHtml = node => (CONN.get(node)||[]).filter(c=>PLACE_OF.get(c.to)!==PLACE_OF.get(node))
+const xferHtml = node => (CONN.get(node)||[]).filter(c=>c.to[0]!=='B'&&PLACE_OF.get(c.to)!==PLACE_OF.get(node))
   .map(c=>`<button data-place="${PLACE_OF.get(c.to)}">${c.to[0]==='X'?'前往':'轉乘'} ${nodeName(c.to)}<small>約 ${c.min} 分 · ${c.how}</small></button>`).join('');
 function dirHint(i){ const L=ST[i].lines; return L.has(6)||L.has(7)||L.has(8) ? {cw:'南下',ccw:'北上'} : L.has(5) ? {cw:'西行',ccw:'東行'} : {cw:'北上',ccw:'南下'}; }
 function boardHtml(node){
@@ -1784,7 +1802,7 @@ let netKey='', NET=null;
 function network(di){
   const key=di+'|'+[...state.show].join();
   if (key===netKey) return NET;
-  const trains=shown(di), conns=[], deps=new Map();
+  const trains=[...shown(di), ...busDay(di)], conns=[], deps=new Map();
   trains.forEach((tr,ti)=>{ const S=tr.stops;
     for (let j=0;j<S.length-1;j++){ conns.push({ti,j,from:S[j].n,to:S[j+1].n,dep:S[j].tD,arr:S[j+1].tA});
       if (!deps.has(S[j].n)) deps.set(S[j].n,[]); deps.get(S[j].n).push(S[j].tD); } });
@@ -1858,7 +1876,9 @@ function plan(pa,pb,di){
   return keep.reverse();
 }
 // one journey as a list item: times, changes, then each ride and each walk between them
-const legHtml=l=>`<button class="leg" data-pick="${l.tr.key}"><span class="tno k-${l.tr.g}">${l.tr.no}</span><span class="lt">${kindName(l.tr)} · ${stName(l.tr,+l.from.slice(1))} <b>${fmt(l.dep)}</b> → ${stName(l.tr,+l.to.slice(1))} <b>${fmt(l.arr)}</b></span></button>`;
+const busLegHtml=l=>{ const tr=l.tr, a=+l.from.slice(1), b=+l.to.slice(1), exact=!tr.est&&tr.route.s[0]===a&&tr.stops[0].tD===tr.first;   // the route's own first stop
+  return `<div class="leg bus" title="臺中市公車 ${esc(tr.no)} 往${esc(tr.route.head)}${tr.est?'，依官方班距推估':''}；${exact?'起站發車為官方時刻，':''}到站時間為推算"><span class="tno k-bus">${esc(tr.no)}</span><span class="lt">公車 · ${esc(BS[a].name)} <b>${exact?'':'約 '}${fmt(l.dep)}</b> → ${esc(BS[b].name)} <b>約 ${fmt(l.arr)}</b>${tr.est?' · 依班距推估':''}</span></div>`; };
+const legHtml=l=>l.tr.sys==='B' ? busLegHtml(l) : `<button class="leg" data-pick="${l.tr.key}"><span class="tno k-${l.tr.g}">${l.tr.no}</span><span class="lt">${kindName(l.tr)} · ${stName(l.tr,+l.from.slice(1))} <b>${fmt(l.dep)}</b> → ${stName(l.tr,+l.to.slice(1))} <b>${fmt(l.arr)}</b></span></button>`;
 const walkHtml=(min,how,from,to)=>`<div class="walk"><span>${from===to?`${nodeName(from)} ${how} · 等 ${Math.round(min)} 分`:`${nodeName(from)} → ${nodeName(to)} · ${how} · 約 ${min} 分`}</span></div>`;
 function journeyHtml(r,q,extra){
   const trs=r.legs.filter(l=>l.tr), last=trs[trs.length-1], at=[...(byRide(r.acc)?[r.acc.from]:[]),...r.legs.filter(l=>l.walk).map(l=>l.from),...(byRide(r.e)?[last.to]:[])].map(nodeName);
@@ -1976,7 +1996,7 @@ function renderFlyPlan(){
   else msg=(due<0?`航班在凌晨起飛，要搭的是前一晚的車：最晚 <b class="num">${fmt(rows[0].dep)}</b> 從${PLACES[A].name}出發，${fmt(rows[0].arr)} 抵達。`
     :lateOnly?`<span class="w">當天的首班車來不及，以下是前一晚的末班行程，需在機場或附近過夜。</span>`:`最晚搭 <b class="num">${fmt(rows[0].dep)}</b> 從${PLACES[A].name}出發的行程，${fmt(rows[0].arr)} 抵達；以下由晚到早列出 ${rows.length} 個選項${mixed?'，較早的為前一晚的班次':''}。`)+' 轉乘與步行時間為估計，未含誤點。';
   const note=[tpe?(f.kind==='CS'?'共掛航班由他航執飛，航廈以實際執飛的航空公司為準。':f.air==='CI'?'華航在桃園分屬兩個航廈（美洲、大洋洲與日本航線多在第二航廈），此處為推定，請以機票或機場公告為準。':`${AIRLINE[f.air==='BR'?'BR':'JX']}在桃園機場使用${XN[guess].name.slice(-4)}。`)+'兩航廈間搭機場捷運一站約 2 分鐘。':'',
-    f.o==='TSA'?'松山機場與台北捷運文湖線松山機場站相連。':'', f.o==='RMQ'?'臺中機場以市區公車連接高鐵台中站、沙鹿與臺中車站，時間為估計，班次較少，請另查公車時刻。':'',
+    f.o==='TSA'?'松山機場與台北捷運文湖線松山機場站相連。':'', f.o==='RMQ'?`臺中機場以臺中市公車連接高鐵台中站、臺中車站、沙鹿、豐原、大甲等站（交通部 TDX 班表，${BUS.updated} 更新）：起站發車為官方時刻，其他各站的到站時間為推算的約略時間，實際依路況而定。`:'',
     f.o==='KHH'?'高雄機場與高雄捷運紅線 R4 站相連。':''].filter(Boolean).join('');
   box.innerHTML=`<div class="flyplan">
     <div class="flyhead"><span class="fno ${airCls(f)}">${f.no}</span><div class="grow"><h3>${AP[f.ap].name.replace('機場','')} ${f.o} → ${esc(f.city)} ${f.d}</h3><p>${airlineName(f)} · ${dateLabel(state.di)} <b>${f.dep}</b> 起飛 · 當地 ${arrTxt} 抵達${esc(f.dn[1])}</p></div><a class="btn" href="air.html#flight=${f.no}">航班地圖 ↗</a></div>

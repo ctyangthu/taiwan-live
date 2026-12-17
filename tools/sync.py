@@ -5,6 +5,7 @@
 Run this after either of them changes (both must sit next to this project). It copies
   air-live   the three timetables, airports, world map, audit notes → data/air/
              its page → src/air.html, its timetable parser → tools/air_schedule.py
+  taichung-bus-live  the city buses that serve 臺中機場 → data/rmq-bus.json (tools/build_rmq_bus.py)
   rail-live  the 高鐵 timetables, 臺鐵 stations and trains, the five metro systems and light rails
              (metro.json, checked against the operators' timetables in rail-live/metro-live), the Taiwan map → data/
 src/app.html is this project's own page: it started from rail-live's and is not overwritten,
@@ -28,3 +29,7 @@ for old in list((ROOT / "data").glob("thsr-*.json")): old.unlink()
 for p in sorted((RAIL / "data").glob("*.json")):
     shutil.copy(p, ROOT / "data" / p.name)
 print("rail-live copied")
+
+# the city buses to 臺中機場, from taichung-bus-live (needs the 臺鐵 and metro stations copied above)
+import build_rmq_bus
+build_rmq_bus.main()
