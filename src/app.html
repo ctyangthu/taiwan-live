@@ -781,7 +781,7 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax
       </section>
 
       <p class="foot">
-        資料來源：航班為<a href="air.html">航班世界地圖</a>所用的長榮、華航、星宇 2026/27 冬季班表（各航空公司官網時刻表與機場公告）；往返臺中機場的公車為交通部 TDX 臺中市公車班表（起站發車時刻；其他各站時間依官方預估到站校正推算，標示「約」）；台北捷運、新北捷運（環狀線、三鶯線、淡海輕軌、安坑輕軌）、桃園機場捷運、臺中捷運與高雄捷運（含高雄環狀輕軌）為交通部 <a href="https://tdx.transportdata.tw/" target="_blank" rel="noopener">TDX 運輸資料流通服務</a>的開放資料：有各站時刻表的路線，本系統據以重建逐班列車，並於 2026/12/15 逐站與各公司官網時刻表核對（台北捷運各站時刻表 PDF、桃園捷運與高雄捷運各站時刻表、新北捷運淡海輕軌與環狀線各站時刻表）。淡海輕軌與環狀線因 TDX 班表有誤，改用新北捷運官網時刻。文湖線與臺中捷運綠線沒有公開時刻表，班次依官方班距推估，各站首末班車與全程行車時間對齊官方公告；三鶯線假日依官方公告約 8 分鐘班距推估。台灣高鐵〈2026/2/2 起適用時刻表〉、各期疏運時刻表（<a href="https://www.thsrc.com.tw/ArticleContent/a3b630bb-1066-4352-a1ef-58c7b4e8ef7c" target="_blank" rel="noopener">thsrc.com.tw</a>）、〈11/27 紅眼班次〉公告（<a href="https://www.thsrc.com.tw/ArticleContent/25425adb-288e-4a11-95ea-71e45184c4be" target="_blank" rel="noopener">thsrc.com.tw</a>）與〈11/6–12/20 週末短期增班〉附表（<a href="https://www.thsrc.com.tw/ArticleContent/eede9f9f-f46a-4235-8120-02676587ed79" target="_blank" rel="noopener">thsrc.com.tw</a>），各站到站時刻依高鐵官網時刻查詢逐班核對；臺鐵公司開放資料〈鐵路時刻表 JSON〉（<a href="https://ods.railway.gov.tw/tra-ods-web/ods/download/dataResource/railway_schedule/JSON/list" target="_blank" rel="noopener">ods.railway.gov.tw</a>）。列車位置皆依表定時刻推算，不含誤點、停駛等即時營運資訊；轉乘的步行與等車時間為估計值，未納入國定假日班表與貓空纜車。本系統為非官方展示，實際行車以各公司公告為準。
+        資料來源：航班為<a href="air.html">航班世界地圖</a>所用的長榮、華航、星宇 2026/27 冬季班表（各航空公司官網時刻表與機場公告）；往返臺中機場的公車為交通部 TDX 臺中市公車班表（起站發車時刻；其他各站時間依官方預估到站校正推算，標示「約」）；台北捷運、新北捷運（環狀線、三鶯線、淡海輕軌、安坑輕軌）、桃園機場捷運、臺中捷運與高雄捷運（含高雄環狀輕軌）為交通部 <a href="https://tdx.transportdata.tw/" target="_blank" rel="noopener">TDX 運輸資料流通服務</a>的開放資料：有各站時刻表的路線，本系統據以重建逐班列車，並於 2026/12/15 逐站與各公司官網時刻表核對（台北捷運各站時刻表 PDF、桃園捷運與高雄捷運各站時刻表、新北捷運淡海輕軌與環狀線各站時刻表）。淡海輕軌與環狀線因 TDX 班表有誤，改用新北捷運官網時刻。文湖線與臺中捷運綠線沒有公開時刻表，班次依官方班距推估，各站首末班車與全程行車時間對齊官方公告；三鶯線假日依官方公告約 8 分鐘班距推估。台灣高鐵〈2026/2/2 起適用時刻表〉、各期疏運時刻表（<a href="https://www.thsrc.com.tw/ArticleContent/a3b630bb-1066-4352-a1ef-58c7b4e8ef7c" target="_blank" rel="noopener">thsrc.com.tw</a>）、〈11/27 紅眼班次〉公告（<a href="https://www.thsrc.com.tw/ArticleContent/25425adb-288e-4a11-95ea-71e45184c4be" target="_blank" rel="noopener">thsrc.com.tw</a>）與〈11/6–12/20 週末短期增班〉附表（<a href="https://www.thsrc.com.tw/ArticleContent/eede9f9f-f46a-4235-8120-02676587ed79" target="_blank" rel="noopener">thsrc.com.tw</a>），各站到站時刻依高鐵官網時刻查詢逐班核對；臺鐵公司開放資料〈鐵路時刻表 JSON〉（<a href="https://ods.railway.gov.tw/tra-ods-web/ods/download/dataResource/railway_schedule/JSON/list" target="_blank" rel="noopener">ods.railway.gov.tw</a>）。列車位置皆依表定時刻推算，高鐵以所標示分鐘的第 30 秒到站與離站，不含誤點、停駛等即時營運資訊；轉乘的步行與等車時間為估計值，未納入國定假日班表與貓空纜車。本系統為非官方展示，實際行車以各公司公告為準。
       </p>
     </aside>
   </main>
@@ -1028,6 +1028,9 @@ function hsrPath(a,b){
   pts.push(hAt(s1)); return 'M'+pts.map(p=>p.x.toFixed(1)+','+p.y.toFixed(1)).join('L');
 }
 
+// 高鐵 times are published to the minute; a train acts on them at second 30 (06:26 leaves at 06:26:30). Only the clock side
+// (arr, dep, start, end, countdowns) carries the half minute: first, last and the stops' printed times stay whole minutes
+const H_CLK=0.5, ck=tr=>tr.sys==='H'?H_CLK:0;
 const H_PRE=8, H_DWELL=1, H_POST=3;   // minutes at origin before departure / dwell / at terminus after arrival
 const toMin=s=>{ const [h,m]=s.split(':').map(Number); return h*60+m; };
 function buildH(r,tt){
@@ -1043,7 +1046,7 @@ function buildH(r,tt){
   const o=stops[0], z=stops[stops.length-1];
   const tr={sys:'H', key:`H${tt.id}-${r.no}`, g:'hsr', local:false, no:r.no, dir:r.dir, tt, days:r.days||null, dates:r.dates||null, tag:r.tag||null, note:r.note||null,
     daily:tt.regular ? r.days.every(Boolean) : !r.dates, stops, route, stopAt:new Map(stops.map(s=>[s.st,s])),
-    from:o.st, to:z.st, start:o.tD-H_PRE, end:z.tA+H_POST, first:o.tD, last:z.tA, nStops:stops.length,
+    from:o.st, to:z.st, start:o.tD+H_CLK-H_PRE, end:z.tA+H_CLK+H_POST, first:o.tD, last:z.tA, nStops:stops.length,
     arrBase:r.a||null, arrBy:r.ab||{}};   // official arrivals: usual days, and the weekdays/dates that differ
   setArrH(tr,tr.arrBase); return tr;
 }
@@ -1058,9 +1061,9 @@ function setArrH(tr,a){
     let am=null; if (av){ am=toMin(av)+s.off; if (am>s.tD) am-=1440; }   // may arrive before midnight and leave after
     s.tA = j===0||last ? s.tD : (am ?? s.tD-H_DWELL);
     s.arrEst = j>0 && !last && am==null;
-    if (j===0){ s.arr=s.tD-H_PRE; s.dep=s.tD; }
-    else if (last){ s.arr=s.tA; s.dep=s.tA+H_POST; }
-    else { s.arr=s.tA; s.dep=s.tD; }
+    if (j===0){ s.arr=s.tD+H_CLK-H_PRE; s.dep=s.tD+H_CLK; }
+    else if (last){ s.arr=s.tA+H_CLK; s.dep=s.arr+H_POST; }
+    else { s.arr=s.tA+H_CLK; s.dep=s.tD+H_CLK; }
   });
 }
 const hArrFor = (tr,key) => tr.arrBy[key]||tr.arrBase;
@@ -1200,7 +1203,7 @@ function nextStop(tr,st){
   if (st.mode==='arrived') return ['抵達', st.at.tA];
   return ['下一站 '+stName(tr,st.to.st)+(tr.sys==='H'?(st.to.arrEst?' 約':' ')+'到站':''), st.to.tA];
 }
-const progress=(tr,t)=>Math.max(0,Math.min(1,(t-tr.first)/(tr.last-tr.first)));
+const progress=(tr,t)=>Math.max(0,Math.min(1,(t-ck(tr)-tr.first)/(tr.last-tr.first)));
 
 /* ════════ places and transfers between the systems, and the airports ════════ */
 // the four airports the three airlines fly from; 桃園 has a node per terminal
@@ -1602,8 +1605,8 @@ function renderDayChart(){
   CH.m1=Math.min(MAXMIN,Math.max(1470,Math.ceil(Math.max(0,...hsrDay(i).list.map(t=>t.last))/10)*10+10));
   // trains on the line every 5 minutes, per group: [minute, {group: count}, total]
   for (let m=CH.m0;m<=CH.m1;m+=5){ const c={}; for (const [g] of GROUPS) c[g]=0;
-    for (const tr of list) if (m>=tr.first&&m<=tr.last) c[tr.g]++;
-    for (const tr of prev) if (m+1440>=tr.first&&m+1440<=tr.last) c[tr.g]++;
+    for (const tr of list) if (m>=tr.first+ck(tr)&&m<=tr.last+ck(tr)) c[tr.g]++;
+    for (const tr of prev) if (m+1440>=tr.first+ck(tr)&&m+1440<=tr.last+ck(tr)) c[tr.g]++;
     curve.push([m,c,Object.values(c).reduce((a,b)=>a+b,0)]); }
   const max=Math.max(4,...curve.map(p=>p[2])), step=max>100?50:max>20?10:5; chTop=Math.ceil(max/step)*step;
   const chY=c=>CH.y0-(c/chTop)*(CH.y0-CH.y1);
@@ -1741,10 +1744,10 @@ function boardHtml(node){
   // 高鐵 lists every train calling here (ending its run included) until it has left, by its time here;
   // the others list departures
   const bkey=(tr,s)=>s.j===tr.stops.length-1?s.tA:s.tD;
-  const deps=dir=>cands.filter(([tr,tt])=>{ const s=tr.stopAt.get(i); return tr.dir===dir && s && (H_ ? s.dep>=tt-0.5 : s.j<tr.stops.length-1 && s.tD>=tt-0.5); })
+  const deps=dir=>cands.filter(([tr,tt])=>{ const s=tr.stopAt.get(i); return tr.dir===dir && s && (H_ ? s.dep>=tt : s.j<tr.stops.length-1 && s.tD>=tt-0.5); })
       .sort((a,b)=>(bkey(a[0],a[0].stopAt.get(i))-a[1])-(bkey(b[0],b[0].stopAt.get(i))-b[1])).slice(0,5);
   const row=([tr,tt])=>{ const s=tr.stopAt.get(i), orig=tr.from===i, ends=H_&&s.j===tr.stops.length-1;
-    const dt=(H_&&!orig?s.tA:s.tD)-tt, what=H_?(orig?'發車':'到站'):''; let note, hot=false;   // 高鐵 counts down to the arrival here
+    const dt=(H_&&!orig?s.tA:s.tD)+ck(tr)-tt, what=H_?(orig?'發車':'到站'):''; let note, hot=false;   // 高鐵 counts down to the arrival here
     if (tt>=s.arr && tt<=s.dep){ note=ends?'已到站':orig?'待發':'停靠中'; hot=true; } else if (dt<=5){ note=`${Math.max(1,Math.ceil(dt))} 分後${what}`; hot=true; } else if (dt<60) note=`${Math.ceil(dt)} 分後${what}`; else note='依時刻';
     return `<div class="brow${ends?' ends':''}" data-pick="${tr.key}">${H_?`<span class="ba">${orig?'始發':(s.arrEst?'≈':'')+fmt(s.tA)}</span>`:''}<span class="bt">${ends?'終點':fmt(s.tD)}</span><span class="bn">${tr.no}</span><span class="bd">${ends?`由 ${stName(tr,tr.from)}`:`往 ${toName(tr)}`}<small>${sys==='H'?(tr.tag?tr.tag+'班次 · ':'')+typeLabel(tr):sys==='M'?`${tr.kind.name} · 停靠 ${tr.nStops} 站`:`${tr.kind.name} · ${viaTxt(tr)}`}</small></span><span class="bs${hot?' hot':''}">${note}</span></div>`; };
   const dirs = sys==='H' ? [['S',i===11?'南下 終點到站':'南下 往左營'],['N',i===0?'北上 終點到站':'北上 往南港']]
@@ -1906,7 +1909,7 @@ function renderOD(){
 function updateOdStatus(){
   let nextSet=false; const t=state.min;
   $('odList').querySelectorAll('.jr').forEach(li=>{ const r=odRows[+li.dataset.q]; if (!r) return;
-    const gone=r.dep<t, next=!gone&&!nextSet; if (next) nextSet=true;
+    const gone=r.dep+ck(r.legs[0].tr)<t, next=!gone&&!nextSet; if (next) nextSet=true;
     const c='jr'+(gone?' gone':'')+(next?' nextup':''); if (li.className!==c) li.className=c; });
 }
 
@@ -1966,7 +1969,7 @@ function updateFlyStatus(){
     const fs=b.lastElementChild, txt=!today?'':gone?'已起飛':dt<180?`${Math.max(1,Math.ceil(dt))} 分後`:'', cl='fs'+(today&&!gone&&dt<120?' hot':'');
     if (fs.textContent!==txt) fs.textContent=txt; if (fs.className!==cl) fs.className=cl; });
   $('flyPlan').querySelectorAll('.jr').forEach(li=>{ const r=flyJ[+li.dataset.q]; if (!r) return;
-    const gone=today&&r.dep-r.off<t, c='jr'+(gone?' gone':+li.dataset.q===flyJ.findIndex(x=>!(today&&x.dep-x.off<t))?' nextup':''); if (li.className!==c) li.className=c; });
+    const gone=today&&r.dep+ck(r.legs[0].tr)-r.off<t, c='jr'+(gone?' gone':+li.dataset.q===flyJ.findIndex(x=>!(today&&x.dep+ck(x.legs[0].tr)-x.off<t))?' nextup':''); if (li.className!==c) li.className=c; });
 }
 // journeys that reach the terminal by the time to be there: flight time less the lead (two hours unless changed).
 // The last few before that time, latest first; when the first trains of the day come too late, the night before's
@@ -2074,7 +2077,7 @@ function renderTimetable(){
 function updateTtStatus(){
   const run=new Set(ACTIVE.map(a=>a.tr.key)), t=state.min;
   $('tt').querySelectorAll('tr[data-row]').forEach(r=>{ const tr=BYKEY.get(r.dataset.row), on=runsOn(tr,state.di);
-    const c=(on?'':'off')+(run.has(tr.key)?' run':'')+(on&&!run.has(tr.key)&&t>tr.last?' gone':'')+(state.sel===tr.key?' sel':''); if (r.className!==c) r.className=c; });
+    const c=(on?'':'off')+(run.has(tr.key)?' run':'')+(on&&!run.has(tr.key)&&t>tr.last+ck(tr)?' gone':'')+(state.sel===tr.key?' sel':''); if (r.className!==c) r.className=c; });
 }
 
 /* ════════ selected train detail ════════ */
