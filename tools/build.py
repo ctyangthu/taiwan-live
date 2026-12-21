@@ -54,7 +54,11 @@ hsr = {"regular": {"name": f"{int(reg_from[:4])}/{int(reg_from[5:7])}/{int(reg_f
 THSR_EXTRAS = [{"file": "thsr-extra-2026-11-27-redeye.json", "tag": "紅眼",
                 "note": "11/27 深夜紅眼班次，標準車廂對號座全面 77 折",
                 "addedStops": ["1577", "1579"], "addedStopsNote": "本班次 11/27 新增停靠站",
-                "url": "https://www.thsrc.com.tw/ArticleContent/25425adb-288e-4a11-95ea-71e45184c4be"}]
+                "url": "https://www.thsrc.com.tw/ArticleContent/25425adb-288e-4a11-95ea-71e45184c4be"},
+               {"file": "thsr-extra-2026-12-26-extra.json", "tag": "增班",
+                "note": "12/26 增開 1563、12/27 增開 1575（南港—台中），時刻與高鐵官網時刻查詢一致",
+                "addedStops": [], "addedStopsNote": "",
+                "url": "https://www.thsrc.com.tw/ArticleContent/f340f7b9-9560-4004-a2ca-07f5122d1c40"}]
 for ex in THSR_EXTRAS:
     for t in load(DATA / ex["file"])["trains"]:
         sp = next(s for s in hsr["special"] if all(s["from"] <= d <= s["to"] for d in t["dates"]))
