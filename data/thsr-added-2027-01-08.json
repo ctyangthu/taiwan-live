@@ -56,7 +56,6 @@
    "dir": "N",
    "dates": [
     "2027-01-09",
-    "2027-01-23",
     "2027-01-30"
    ],
    "t": [
@@ -74,14 +73,13 @@
     null
    ],
    "tag": "增班",
-   "note": "春節假期前（至 1/30）週六加開的南港—台中半程車；公告另列 1/16，但 12/20 高鐵官網時刻查詢當天查無此班，故未收錄（<a href=\"https://www.thsrc.com.tw/ArticleContent/e1bba232-34f1-4448-afce-4bf9499ad780\" target=\"_blank\" rel=\"noopener\">12/16 公告</a>）"
+   "note": "春節假期前（至 1/30）週六加開的南港—台中半程車；公告另列 1/16、1/23，但高鐵官網時刻查詢這兩天查無此班（12/20、12/28 查詢），故未收錄（<a href=\"https://www.thsrc.com.tw/ArticleContent/e1bba232-34f1-4448-afce-4bf9499ad780\" target=\"_blank\" rel=\"noopener\">12/16 公告</a>）"
   },
   {
    "no": "1526",
    "dir": "N",
    "dates": [
     "2027-01-09",
-    "2027-01-23",
     "2027-01-30"
    ],
    "t": [
@@ -99,14 +97,13 @@
     null
    ],
    "tag": "增班",
-   "note": "春節假期前（至 1/30）週六加開的南港—台中半程車；公告另列 1/16，但 12/20 高鐵官網時刻查詢當天查無此班，故未收錄（<a href=\"https://www.thsrc.com.tw/ArticleContent/e1bba232-34f1-4448-afce-4bf9499ad780\" target=\"_blank\" rel=\"noopener\">12/16 公告</a>）"
+   "note": "春節假期前（至 1/30）週六加開的南港—台中半程車；公告另列 1/16、1/23，但高鐵官網時刻查詢這兩天查無此班（12/20、12/28 查詢），故未收錄（<a href=\"https://www.thsrc.com.tw/ArticleContent/e1bba232-34f1-4448-afce-4bf9499ad780\" target=\"_blank\" rel=\"noopener\">12/16 公告</a>）"
   },
   {
    "no": "1563",
    "dir": "S",
    "dates": [
     "2027-01-09",
-    "2027-01-23",
     "2027-01-30"
    ],
    "t": [
@@ -124,7 +121,7 @@
     null
    ],
    "tag": "增班",
-   "note": "春節假期前（至 1/30）週六加開的南港—台中半程車；公告另列 1/16，但 12/20 高鐵官網時刻查詢當天查無此班，故未收錄（<a href=\"https://www.thsrc.com.tw/ArticleContent/e1bba232-34f1-4448-afce-4bf9499ad780\" target=\"_blank\" rel=\"noopener\">12/16 公告</a>）"
+   "note": "春節假期前（至 1/30）週六加開的南港—台中半程車；公告另列 1/16、1/23，但高鐵官網時刻查詢這兩天查無此班（12/20、12/28 查詢），故未收錄（<a href=\"https://www.thsrc.com.tw/ArticleContent/e1bba232-34f1-4448-afce-4bf9499ad780\" target=\"_blank\" rel=\"noopener\">12/16 公告</a>）"
   }
  ]
 }
