@@ -326,3 +326,5 @@ JX1800 TPE 10:00  NRT 14:10     6  32Q  only=2026-12-26 ex=off
 JX1801 NRT 15:20  TPE 18:25     6  32Q  only=2026-12-26 ex=off
 JX1800 TPE 10:00  NRT 14:10     1  32Q  only=2026-12-28 ex=off
 JX1801 NRT 15:20  TPE 18:25     1  32Q  only=2026-12-28 ex=off
+JX1800 TPE 10:00  NRT 14:10     4  32Q  only=2026-12-31 ex=off
+JX1801 NRT 15:20  TPE 18:25     4  32Q  only=2026-12-31 ex=off
