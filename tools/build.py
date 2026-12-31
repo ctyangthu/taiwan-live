@@ -58,7 +58,11 @@ THSR_EXTRAS = [{"file": "thsr-extra-2026-11-27-redeye.json", "tag": "紅眼",
                {"file": "thsr-extra-2026-12-26-extra.json", "tag": "增班",
                 "note": "12/26 增開 1563、12/27 增開 1575（南港—台中），時刻與高鐵官網時刻查詢一致",
                 "addedStops": [], "addedStopsNote": "",
-                "url": "https://www.thsrc.com.tw/ArticleContent/f340f7b9-9560-4004-a2ca-07f5122d1c40"}]
+                "url": "https://www.thsrc.com.tw/ArticleContent/f340f7b9-9560-4004-a2ca-07f5122d1c40"},
+               {"file": "thsr-extra-2027-01-02-extra.json", "tag": "增班",
+                "note": "1/2 增開 1518、1526（台中—南港），時刻與高鐵官網時刻查詢一致",
+                "addedStops": [], "addedStopsNote": "",
+                "url": "https://www.thsrc.com.tw/ArticleContent/beab34ce-8fd8-44b9-95f2-3ee6d51eb670"}]
 for ex in THSR_EXTRAS:
     for t in load(DATA / ex["file"])["trains"]:
         sp = next(s for s in hsr["special"] if all(s["from"] <= d <= s["to"] for d in t["dates"]))
